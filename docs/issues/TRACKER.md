@@ -7,11 +7,12 @@ Updated: `2026-12-20`
 - `SKILL.md`: 162/320 lines, 196-char YAML description (synced with `.cursor/rules/mad.mdc`), `license: MIT`, `version: "1.0.0"`.
 - `web-ui/mad-prompt.md`: < 4,000 chars (incl. Mode 6 `start in character`, `no Yes/No` + `key reason` + `|---|` table in `save for era`, and 1-line active-recall note on `"like school"`).
 - All eval specs updated to **Antigravity (AGY) subagents only** (no Claude CLI, no API keys; `flash` uses built-in AGY quota).
-- 1-run AGY smoke passes on Frontier (`inherit`): Tests 1, 2A, 2B, 3, 4, 6A, 6B, 6C, 7, 8, 9, 10 (static audit), 11, 12, 13A, 14A, 14B (+ control).
-- 1-run AGY spot-checks on Fast/Mini (`flash`): Tests 1, 1B-2, 2B, 12, 13A.
+- 1-run AGY smoke passes on Frontier (`inherit`): **All 14/14 scenarios verified** — Tests 1, 2A, 2B, 3, 4, 5 (Turn-12 marathon, 8-question cap), 6A, 6B, 6C, 7, 8, 9, 10 (static audit), 11 (+ full-prompt Web `"save for era"`), 12, 13A, 13B-1/2 (generated multimodal images), 14A, 14B (+ control), plus far-future Box 4 / Vault re-check simulation.
+- 1-run AGY spot-checks on Fast/Mini (`flash`): **Tests 1, 1B (5/5), 2A, 2B, 3, 4, 6A, 7, 8, 9, 10 (static audit), 11, 12, 13A, 14B** all PASS.
 
 ## Open Before `v1.0.0` Release
-- [ ] **Remaining single-run checks (paused by 429 quota):** Test 1B-1/3/4/5 (4 remaining positive triggers), Test 5 (Turn-12 marathon), Test 11 full-prompt Web `"save for era"` block, Test 13B (multimodal photo/screenshot checks), Test 10 live browser + Print Preview audit, far-future Box 4 / Vault re-check simulation (`test-vault` fixture ready in scratch).
+- [ ] **Test 10 live browser + Print Preview audit** (blocked: Chrome remote debugging not enabled — enable `chrome://inspect/#remote-debugging` or open `bond-pricing-rate-sensitivity.html` directly to verify 0 console/network errors, `375px` mobile layout, keyboard Tab, and Print Preview).
+- [ ] **Remaining `flash` 1-run checks (optional before 5× matrix):** Tests 5, 6B, 6C, 13B, 14A.
 - [ ] **Full Config A (`inherit`) + Config B (`flash`) 5-run matrix** + LearnLM 0–10 scoring (fill `evals/stress_tests.md` Section 5).
 - [ ] **Config C (Web UI)** 12-scenario check + zero-truncation paste check in Claude/ChatGPT Projects.
 - [ ] **Config D (Blind Baseline A/B)** 6 delta tests (2, 3, 7, 8, 9, 13) run 5× each from a clean directory outside the repo, blind-graded by a human (or non-Gemini model family).
