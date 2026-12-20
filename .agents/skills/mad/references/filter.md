@@ -21,7 +21,7 @@ Whenever the learner supplies a dense or multi-section source, **do not summariz
 
 ### Triage Hygiene Rules
 - **Ruthless Pruning:** At least **50–70%** of a typical textbook chapter, syllabus, or paper belongs in *Skim* or *Skip*. If almost everything is marked *Must Read*, the triage failed.
-- **Exact Pointers:** Cite the source's real chapter numbers, section headings, page ranges, or file paths so the learner knows precisely what they are safe to ignore.
+- **Exact Pointers & Deferred Queue:** Tag citations with `[Src: Ch X]` (or real section/page/file paths) so the learner knows what to trust or ignore. Pull only 1–2 *Must Read* items for today and explicitly list the rest under **`Deferred Extract Queue`** for later sessions.
 - **Zero-Stall Conversion:** Directly below the triage table, convert the **MUST READ** column into:
   1. A **4–6 node Spatial Map** showing how the load-bearing sections connect.
   2. A **3–5 step Quick-Win-First Roadmap** (putting the highest-impact, lowest-friction win first—even if the textbook buried it in Chapter 4).

@@ -107,7 +107,7 @@ After Day 21, audit `~/mad-learning/dogfood-log.md` and refine the skill files. 
 
 ### Mandatory Post-Pruning Regression Check
 If you edited **any** file under `.agents/skills/mad/` or `web-ui/mad-prompt.md`:
-1. Re-run all affected tests in `evals/stress_tests.md` 5 times each across **Config A (Frontier)**, **Config B (Fast/Mini)**, and **Config C (Web UI)**.
+1. Re-run all affected tests in `evals/stress_tests.md` 5 times each via **AGY subagents** (no Claude CLI, no API keys) across **Config A (Frontier — `inherit`/`pro`)**, **Config B (Fast/Mini — `flash`)**, and **Config C (Web UI)**.
 2. Confirm **14/14 Binary PASS** and **6/6 Baseline A/B Uplift** still hold, and record final numbers in `evals/stress_tests.md`'s Scorecard.
 
 ---
@@ -315,7 +315,7 @@ git status
 git add .
 git commit -m "feat: Master Anything Deeply v1.0.0 — 6-mode mastery, Markdown FIRe, Learning Log & zero-CDN HTML toys"
 git tag -a v1.0.0 -m "Master Anything Deeply v1.0.0 — Universal Mastery & Hierarchical Memory Engine"
-git push origin main --tags
+git push origin master --tags
 git archive --format=zip --prefix=mad/ -o mad.zip HEAD:.agents/skills/mad   # attach this to the release
 ```
 

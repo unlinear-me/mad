@@ -1,6 +1,9 @@
 # Fallback learner state, generated HTML toys & dogfood logs (normally in ~/mad-learning/)
 mad-learning/
 
+# Local plugin eval HTML/JSON output dumps
+evals/results/
+
 # OS & Editor clutter
 .DS_Store
 Thumbs.db

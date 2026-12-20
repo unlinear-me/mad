@@ -4,7 +4,7 @@
 
 > **Why Three Validation Layers?** Standard prompt checks only confirm rule compliance. Combining **(1) Binary Hard-Invariant Gates**, **(2) Google LearnLM's 5 Principles**, and **(3) `agentskills.io` Without-Skill vs. With-Skill Baseline Deltas** shows whether the skill teaches better than the same model without it, including with realistic low-patience learners. It does not measure how much people learn or how fast; see the *Claims Rule* in the harness.
 
-> **Save manual work with `claude plugin eval`:** Claude Code can run prompts against a plugin several times, with and without it, and report the difference. It suits the tests that need one prompt: 1, 2, 8, 9, 10, and 13A. Put each case in `evals/<case>/prompt.md` with its PASS criteria in `graders/*.md`, then run `claude plugin eval . --runs 5 --no-publish`. Without `--no-publish`, the report may be uploaded to claude.ai. Its graders see our criteria, so it replaces the manual invariant runs on Claude, not the blind comparison, the multi-turn tests, or other model families.
+> **Run all evals in Antigravity (AGY) — no Claude CLI, no API keys:** Run every scenario (single-turn and multi-turn) via fresh AGY subagents (`invoke_subagent`) on built-in Antigravity quota: **Config A (Frontier)** with `Model: "inherit"` (or `"pro"`), **Config B (Fast/Mini)** with `Model: "flash"`. Keep `evals/<case>/prompt.md` and `graders/*.md` as portable single-prompt case specs for AGY subagents. Note: workspace skills auto-load inside the repo, so run **Config D (without-skill baseline)** from a clean directory outside the repo (or with the skill excluded).
 
 ---
 
@@ -25,10 +25,10 @@ Run all 14 tests in **fresh, isolated chat sessions** (zero cross-test contamina
 
 | Config | Environment | Model Tier | Required Pass Bar |
 | :--- | :--- | :--- | :--- |
-| **A (Primary)** | CLI / IDE Agent (`SKILL.md` + `references/` + `assets/`) | **Frontier Model** (e.g., Claude Opus/Sonnet, Gemini Pro, GPT-5) | **14/14 Binary PASS** + LearnLM avg $\ge 9.0/10$ |
-| **B (Drift Stress)** | CLI / IDE Agent (`SKILL.md` + `references/` + `assets/`) | **Fast / Mini Model** (e.g., Gemini Flash, Claude Haiku, GPT-mini) | **14/14 Binary PASS** + LearnLM avg $\ge 8.0/10$ |
+| **A (Primary)** | AGY Subagent (`SKILL.md` + `references/` + `assets/`) | **Frontier Model** (`Model: "inherit"` / `"pro"`, e.g., Gemini Helium High) | **14/14 Binary PASS** + LearnLM avg $\ge 9.0/10$ |
+| **B (Drift Stress)** | AGY Subagent (`SKILL.md` + `references/` + `assets/`) | **Fast / Mini Model** (`Model: "flash"`, built-in AGY quota, no API key) | **14/14 Binary PASS** + LearnLM avg $\ge 8.0/10$ |
 | **C (Stateless Web)** | Web UI (`web-ui/mad-prompt.md`) | Frontier or Fast Web Model | **Tests 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14A PASS** (via copy-paste state) |
-| **D (Baseline A/B)** | Vanilla model **WITHOUT** `mad` installed | Same model as Config A | Clear positive uplift on **6/6 Delta Tests** (Tests 2, 3, 7, 8, 9, 13) |
+| **D (Baseline A/B)** | Vanilla AGY session **WITHOUT** `mad` loaded | Same model as Config A | Clear positive uplift on **6/6 Delta Tests** (Tests 2, 3, 7, 8, 9, 13) |
 
 ### Baseline Uplift Verification (`agentskills.io` Standard)
 On **Tests 2, 3, 7, 8, 9, and 13**, run the identical user prompt **5 times with and 5 times without** the skill on the same model, then pair the runs and grade them **blind**:

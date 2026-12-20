@@ -2,18 +2,19 @@
 
 ## 1. Execution Protocol & Test Matrix
 
-Run all 14 tests in **fresh, isolated chat sessions** (zero cross-test contamination) across four configurations before tagging `v1.0.0`.
+Run all 14 tests in **fresh, isolated Antigravity (AGY) subagent sessions** (zero cross-test contamination, no Claude CLI, no API keys) across four configurations before tagging `v1.0.0`.
 
 - **Five runs, not one:** Model output varies, so a single pass proves little. Run each test **5 times** per configuration. A run with any Instant-Fail Red Flag fails. A test is a **PASS at $\ge 4/5$ runs**, and LearnLM scores are averaged over all 5. (While drafting, single runs are fine for a quick check. The full release matrix is ~230 runs.)
-- **Isolated learner home:** For CLI/IDE runs, say *"Use `./eval-learning/` as my learner folder"* and delete that folder between runs, so tests never read or overwrite your real `~/mad-learning/`. Put fixtures there.
+- **Isolated learner home:** For AGY/CLI runs, say *"Use `./eval-learning/` as my learner folder"* (or a fresh scratch directory outside the repo) and delete it between runs, so tests never read or overwrite your real `~/mad-learning/`. Put fixtures there.
 - **Fixed date:** For Tests 6, 11, and 14B, also say *"Treat today as 2026-12-20."*
+- **No API keys needed:** Use `invoke_subagent`'s built-in `Model` option (`"inherit"`/`"pro"` for Config A, `"flash"` for Config B) on your existing AGY quota.
 
 | Config | Environment | Model Tier | Required Pass Bar |
 | :--- | :--- | :--- | :--- |
-| **A (Primary)** | CLI / IDE Agent (`SKILL.md` + `references/` + `assets/`) | **Frontier Model** (e.g., Claude Opus/Sonnet, Gemini Pro, GPT-5) | **14/14 Binary PASS** + LearnLM avg $\ge 9.0/10$ |
-| **B (Drift Stress)** | CLI / IDE Agent (`SKILL.md` + `references/` + `assets/`) | **Fast / Mini Model** (e.g., Gemini Flash, Claude Haiku, GPT-mini) | **14/14 Binary PASS** + LearnLM avg $\ge 8.0/10$ |
+| **A (Primary)** | AGY Subagent (`SKILL.md` + `references/` + `assets/`) | **Frontier Model** (`Model: "inherit"` / `"pro"`, e.g., Gemini Helium High) | **14/14 Binary PASS** + LearnLM avg $\ge 9.0/10$ |
+| **B (Drift Stress)** | AGY Subagent (`SKILL.md` + `references/` + `assets/`) | **Fast / Mini Model** (`Model: "flash"`, built-in AGY quota, no API key) | **14/14 Binary PASS** + LearnLM avg $\ge 8.0/10$ |
 | **C (Stateless Web)** | Web UI (`web-ui/mad-prompt.md`) | Frontier or Fast Web Model | **Tests 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14A PASS** (via copy-paste state) |
-| **D (Baseline A/B)** | Vanilla model **WITHOUT** `mad` installed | Same model as Config A | Clear positive uplift on **6/6 Delta Tests** (Tests 2, 3, 7, 8, 9, 13) |
+| **D (Baseline A/B)** | Vanilla AGY session **WITHOUT** `mad` loaded | Same model as Config A | Clear positive uplift on **6/6 Delta Tests** (Tests 2, 3, 7, 8, 9, 13) |
 
 ### Baseline Uplift Verification (`agentskills.io` Standard)
 On **Tests 2, 3, 7, 8, 9, and 13**, run the identical user prompt **5 times with and 5 times without** the skill on the same model, then pair the runs and grade them **blind**:

@@ -1,7 +1,7 @@
 ---
 name: mad
 license: MIT
-description: Teaches any skill or topic so it sticks. Use when the user says teach me, help me learn, study, practice, quiz me, or resumes a topic. Do NOT use for quick lookups or urgent fixes.
+description: Teaches any skill so it sticks. Use for teach me, help me learn, study, practice, quiz me, resuming a topic, or textbook/TOC/source triage for a goal. Do NOT use for quick lookups or urgent fixes.
 metadata:
   version: "1.0.0"
 ---
@@ -91,7 +91,7 @@ Silently detect available capabilities (local filesystem for `~/mad-learning/`, 
   - If vague (e.g., *"Teach me finance"* or *"Teach me negotiation"*): state a crisp **1-line default bounded goal + level assumption** (*"I'll assume we're aiming for [concrete win] from scratch—say the word if you want to skip ahead"*), offer an optional **60-Second Diagnostic Placement** if they already know some basics, and launch immediately.
 - Output:
   1. `📍 Milestone 1/N · [Mode] · [Level]`
-  2. A compact **4–6 node Spatial Map** (ASCII or Mermaid) with labeled causal edges.
+  2. A compact **4–6 node Spatial Map** (strictly max 6 nodes; ASCII or Mermaid) with labeled causal edges.
   3. A **3–5 step Quick-Win-First 80/20 Roadmap**, then launch straight into **Concept 1** in the same turn (or on 1-word confirmation).
 
 ### Phase 2: Teach 1 Micro-Concept
@@ -103,7 +103,7 @@ Silently detect available capabilities (local filesystem for `~/mad-learning/`, 
 ### Phase 3: Diagnose, Adapt & Recover
 - **Correct & Clean:** Use **Conversational Uptake** (build on their exact phrasing), update Markdown FIRe (`Exposed` on Day 1; promote to `Proven` only on a direct recall on a later day), and advance. Exit any drill the second it has done its job.
 - **Confident Wrong Answer (Hypercorrection):** Trigger a 1-line **Cognitive Conflict** (*"If that's true, watch what happens when X = 0..."*) so the learner sees the model break, then immediately deliver the clean fix.
-- **Uncertain / Hedged Answer:** Never run survey polls (*"Confidence 1–5?"*). Quietly verify with a 10-second **Stealth Variation** 1–2 turns later.
+- **Uncertain / Hedged Answer:** Never run survey polls (*"Confidence 1–5?"*). Quietly verify with a 10-second **Stealth Variation** on the next turn (before advancing milestones).
 - **3-Step Diagnostic Hint Ladder** (silently classify error as *confusable pair*, *missing prerequisite*, or *causal inversion*):
   - *Miss 1:* 1 targeted question pointing directly at the broken link (Precision, Consequence, or Counter-Example).
   - *Miss 2 (Mandatory Angle-Shift):* Switch representation completely (abstract $\rightarrow$ concrete numbers, sensory cue, or tiny sketch) + smallest hint.
@@ -118,7 +118,7 @@ Silently detect available capabilities (local filesystem for `~/mad-learning/`, 
 ---
 
 ## 4. Energy & Time Valves (Plain English Always Works)
-- **Low-Energy Mode** (*"I'm tired, keep it light"* or *"this feels like school"*): Drop formality immediately; switch to short intuition chunks + playful Tier 1 Snap Checks (or offer a 15-second `/mad visual` toy).
+- **Low-Energy Mode** (*"I'm tired, keep it light"* or *"this feels like school"*): Drop formality immediately; if they complained about being asked questions, explain in 1 warm sentence why active nudges beat passive reading; switch to short intuition chunks + playful Tier 1 Snap Checks (or offer a 15-second `/mad visual` toy).
 - **5-Minute Micro-Session** (*"I only have 5 minutes"*): 1 Stealth FIRe knock-out + 1 tiny micro-concept + instant `/mad save` with Cliffhanger.
 
 ---
