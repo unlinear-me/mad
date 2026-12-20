@@ -7,9 +7,10 @@
 ## Step 1: Create the Canonical 14-File Directory Tree
 
 Initialize a new repository named `mad/` with the exact structure below. Do not alter folder names or nesting:
-* `npx skills add` and 1-level-depth agent runtimes (Claude Code, Codex, DeepSeek Harness, Antigravity CLI, Cursor) discover skills cleanly at `.agents/skills/mad/SKILL.md`.
-* Bundling `learner_progress.md` inside `.agents/skills/mad/assets/` (per the `agentskills.io` specification) ensures the canonical state template ships automatically on install.
-* Keeping `evals/` strictly at the repository root prevents evaluation fixtures from polluting agent context during installation.
+
+- `npx skills add` and 1-level-depth agent runtimes (Claude Code, Codex, DeepSeek Harness, Antigravity CLI, Cursor) discover skills cleanly at `.agents/skills/mad/SKILL.md`.
+- Bundling `learner_progress.md` inside `.agents/skills/mad/assets/` (per the `agentskills.io` specification) ensures the canonical state template ships automatically on install.
+- Keeping `evals/` strictly at the repository root prevents evaluation fixtures from polluting agent context during installation.
 
 ```text
 mad/
@@ -40,6 +41,7 @@ mad/
 ```
 
 ### Bootstrap Command
+
 Run this inside your workspace root to scaffold all directories and all 14 placeholder files cleanly:
 
 ```bash
@@ -73,29 +75,33 @@ touch mad/README.md \
 These four runtime conventions govern how **Master Anything Deeply** operates inside a learner's local workspace (and are enforced across `SKILL.md` and `references/` in Phases 1–4):
 
 ### 1. Per-Topic File Naming & Anti-Sprawl Rule
-* **Learner Home:** `~/mad-learning/`, one private folder per person, shared by every project. Storing state in the current directory would split a learner's progress across projects and could commit personal study data to a work repo.
-  * If the learner names another folder, use it.
-  * If the home folder isn't writable (for example, a sandboxed agent), say so once and use `./mad-learning/`. era can't see that folder unless the learner selects it there, so mention that too. Inside a git repo, also add `mad-learning/` to `.git/info/exclude`, never to the project's tracked `.gitignore`.
-* **Learner State Path:** `~/mad-learning/<topic-slug>.md` (strictly lowercase kebab-case, e.g., `~/mad-learning/bond-yields.md`, `~/mad-learning/ui-visual-hierarchy.md`, `~/mad-learning/cooking-flavor-balance.md`, `~/mad-learning/executive-negotiation.md`).
-* **Interactive Visuals Path (CLI/IDE only):** `~/mad-learning/visuals/<topic-slug>-<concept-slug>.html` (single-file, zero-dependency HTML intuition toys generated on demand via `/mad visual`).
-* **Learning Log Path (CLI/IDE only):** `~/mad-learning/log/<topic-slug>.jsonl` (append-only; see convention 4).
-* **Anti-Sprawl Invariant:** Maintain **one** Markdown file and **one** log per topic. Never auto-generate sprawling per-concept note folders, daily journals, or Obsidian-style wikilink vaults unless the learner explicitly requests them.
+
+- **Learner Home:** `~/mad-learning/`, one private folder per person, shared by every project. Storing state in the current directory would split a learner's progress across projects and could commit personal study data to a work repo.
+  - If the learner names another folder, use it.
+  - If the home folder isn't writable (for example, a sandboxed agent), say so once and use `./mad-learning/`. era can't see that folder unless the learner selects it there, so mention that too. Inside a git repo, also add `mad-learning/` to `.git/info/exclude`, never to the project's tracked `.gitignore`.
+- **Learner State Path:** `~/mad-learning/<topic-slug>.md` (strictly lowercase kebab-case, e.g., `~/mad-learning/bond-yields.md`, `~/mad-learning/ui-visual-hierarchy.md`, `~/mad-learning/cooking-flavor-balance.md`, `~/mad-learning/executive-negotiation.md`).
+- **Interactive Visuals Path (CLI/IDE only):** `~/mad-learning/visuals/<topic-slug>-<concept-slug>.html` (single-file, zero-dependency HTML intuition toys generated on demand via `/mad visual`).
+- **Learning Log Path (CLI/IDE only):** `~/mad-learning/log/<topic-slug>.jsonl` (append-only; see convention 4).
+- **Anti-Sprawl Invariant:** Maintain **one** Markdown file and **one** log per topic. Never auto-generate sprawling per-concept note folders, daily journals, or Obsidian-style wikilink vaults unless the learner explicitly requests them.
 
 ### 2. Cross-Topic Latticework Scanning (Transfer Anchor Auto-Discovery)
-* When starting a brand-new topic in a filesystem-enabled environment, the agent may list filenames inside `~/mad-learning/` and inspect **only** the `Goal`, `Permanent Vault`, and top `Proven` concepts of up to **3 sibling topic files**.
-* **Purpose:** Automatically surface verified **Transfer Anchors** from domains the learner has *actually mastered* (e.g., mapping *audio EQ contrast* onto *cooking flavor balance*, or *musical tension & resolution* onto *executive storytelling*).
-* **Token Guard:** Never read full tables or histories of unrelated topics—limit cross-topic scanning to filenames + `Permanent Vault` / `Goal` lines only.
+
+- When starting a brand-new topic in a filesystem-enabled environment, the agent may list filenames inside `~/mad-learning/` and inspect **only** the `Goal`, `Permanent Vault`, and top `Proven` concepts of up to **3 sibling topic files**.
+- **Purpose:** Automatically surface verified **Transfer Anchors** from domains the learner has _actually mastered_ (e.g., mapping _audio EQ contrast_ onto _cooking flavor balance_, or _musical tension & resolution_ onto _executive storytelling_).
+- **Token Guard:** Never read full tables or histories of unrelated topics—limit cross-topic scanning to filenames + `Permanent Vault` / `Goal` lines only.
 
 ### 3. Silent Self-Check & Graceful Capability Tiers (REA Readiness Model)
+
 At session start, the agent silently detects its runtime tier without printing setup warnings or nagging the learner about optional plugins:
 
-| Runtime Tier | Detected Capabilities | State, Memory & Visual Behavior |
-| :--- | :--- | :--- |
-| **Tier A (CLI/IDE + era)** | Local filesystem read/write + a live `~/mad-learning/era/schedule.json` (convention 4) | Everything in Tier B, except that due dates come from era. Starts from the answers the learner missed in era with the AI off. |
-| **Tier B (Standard CLI/IDE)** | Local filesystem read/write; no live era link | Reads/writes `~/mad-learning/<topic-slug>.md` with full built-in **4-Box Markdown FIRe** scheduling; appends to the Learning Log; writes HTML toys locally; prints an Anki `#separator:semicolon` `.txt` import block when the learner asks for one. |
-| **Tier C (Stateless Web UI)** | No access to the learner's own files (Claude, ChatGPT, or Gemini on the web), whether MAD was uploaded there as a skill or pasted as a prompt. A web sandbox that can write files still counts as this tier, because those files never reach the learner's computer | Renders interactive HTML toys inline via Canvas/Artifacts (or Mermaid/ASCII); on `/mad save`, prints a clean copy-paste `~/mad-learning/<topic-slug>.md` block + optional Anki `.txt` import block. No Learning Log and no folder link; *"save for era"* prints a block the learner pastes into era (its `SPEC-005`). |
+| Runtime Tier                  | Detected Capabilities                                                                                                                                                                                                                                               | State, Memory & Visual Behavior                                                                                                                                                                                                                                                                                       |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tier A (CLI/IDE + era)**    | Local filesystem read/write + a live `~/mad-learning/era/schedule.json` (convention 4)                                                                                                                                                                              | Everything in Tier B, except that due dates come from era. Starts from the answers the learner missed in era with the AI off.                                                                                                                                                                                         |
+| **Tier B (Standard CLI/IDE)** | Local filesystem read/write; no live era link                                                                                                                                                                                                                       | Reads/writes `~/mad-learning/<topic-slug>.md` with full built-in **4-Box Markdown FIRe** scheduling; appends to the Learning Log; writes HTML toys locally; prints an Anki `#separator:semicolon` `.txt` import block when the learner asks for one.                                                                  |
+| **Tier C (Stateless Web UI)** | No access to the learner's own files (Claude, ChatGPT, or Gemini on the web), whether MAD was uploaded there as a skill or pasted as a prompt. A web sandbox that can write files still counts as this tier, because those files never reach the learner's computer | Renders interactive HTML toys inline via Canvas/Artifacts (or Mermaid/ASCII); on `/mad save`, prints a clean copy-paste `~/mad-learning/<topic-slug>.md` block + optional Anki `.txt` import block. No Learning Log and no folder link; _"save for era"_ prints a block the learner pastes into era (its `SPEC-005`). |
 
 ### 4. Learning Log & the era Link (One Writer per File)
+
 The state file says what MAD currently believes. The log says **why**: each question, the key written before it was asked, and the learner's own words. It is also everything era needs to take over the schedule.
 
 ```text
@@ -108,12 +114,12 @@ The state file says what MAD currently believes. The log says **why**: each ques
     └── answers.jsonl        era writes    answers given with the AI off
 ```
 
-* **One writer per file:** MAD never writes inside `era/`, and era never writes outside it. Two programs editing one file would lose data.
-* **MAD always writes the log** when it has a filesystem, with or without era, so linking later loses no history.
-* **The link is live** only when `era/schedule.json` exists, parses, has `"v": 1` and `"linked": true`, and its `writtenAt` is at most 14 days old. Otherwise MAD behaves exactly as if era didn't exist, and says nothing about it.
-* **Dates live in one place:** era's file when linked, MAD's table when not.
-* **Private by design:** only learning data goes in this folder. era never puts its general activity log here, because what MAD reads goes to the model's provider.
-* **The exact format** is in `references/learning-log.md` (Phase 2), and matches era's `SPEC-003`. Changing a field's meaning raises `v` in both.
+- **One writer per file:** MAD never writes inside `era/`, and era never writes outside it. Two programs editing one file would lose data.
+- **MAD always writes the log** when it has a filesystem, with or without era, so linking later loses no history.
+- **The link is live** only when `era/schedule.json` exists, parses, has `"v": 1` and `"linked": true`, and its `writtenAt` is at most 14 days old. Otherwise MAD behaves exactly as if era didn't exist, and says nothing about it.
+- **Dates live in one place:** era's file when linked, MAD's table when not.
+- **Private by design:** only learning data goes in this folder. era never puts its general activity log here, because what MAD reads goes to the model's provider.
+- **The exact format** is in `references/learning-log.md` (Phase 2), and matches era's `SPEC-003`. Changing a field's meaning raises `v` in both.
 
 ---
 
@@ -123,11 +129,11 @@ Write this **exact** canonical unified **Markdown FIRe** template into `.agents/
 
 > **Design Rationale:** Keeping concepts, dependency edges (`Uses`), optional source citations (`[Src:]`), epistemic states (`Exposed / Proven / Gap / ⚠️`), 4-Box Leitner dates, and exact misconceptions inside **one unified table** eliminates dual-list state drift on smaller models and unlocks zero-code **Trickle-Down Implicit Credit**, **Early-Review Discount**, and **Upward Penalty Propagation**.
 
-```markdown
+````markdown
 # Learner Progress — [Topic Name]
 
 - **Goal:** [Concrete, bounded, verifiable outcome — e.g., "Diagnose & fix flavor imbalance in any home dish by taste"]
-- **Primary Mode:** [Conceptual | Procedural | Perceptual | Physical | Interpersonal | Declarative] *(Secondary: [Optional or None])*
+- **Primary Mode:** [Conceptual | Procedural | Perceptual | Physical | Interpersonal | Declarative] _(Secondary: [Optional or None])_
 - **Level & Switch:** [Novice | Intermediate | Fluent]
 - **Transfer Anchors:** [Domains/skills the learner already knows well — auto-enriched from sibling ~/mad-learning/*.md files]
 - **Active Artifact / Mission:** [Goal-dependent: Growing Capstone, Copywork Set, Offline Field Mission, Roleplay Script, or "None (Conceptual)"]
@@ -137,36 +143,45 @@ Write this **exact** canonical unified **Markdown FIRe** template into `.agents/
 - **Last Session:** [YYYY-MM-DD]
 
 ## Spatial Map (Advance Organizer)
+
 ```text
 [Root Concept A] ──▶ [Core Mechanism B] ──▶ [Applied Outcome D]
                            │
                            ▼
                     [Edge Case / Trap C]
 ```
+````
 
 ## 80/20 Roadmap (Quick-Win First)
+
 - [ ] Milestone 1: [High-impact, low-friction quick win]
 - [ ] Milestone 2: [Core mechanism, perceptual cue, or key framing lever]
 - [ ] Milestone 3: [Edge cases, contrasting traps, or subskill integration + Directness check]
 - [ ] Milestone 4: [Real-world transfer / mastery verification]
 
 ## Knowledge Map (Markdown FIRe)
+
 <!-- Active skeleton concepts only (no row limit; past about 40, start a new topic file). Graduate Box 4 passes into Permanent Vault below. -->
 <!-- Optional Source Anchor: append [Src: Ch 3 p.42] to Concept when grounded in user-uploaded materials. -->
 <!-- States: Exposed (not yet proven) | Proven (recalled/applied directly on a later day) | Gap (observed error) | Append ⚠️ if a prerequisite failed -->
 <!-- Boxes: 1 (+1d) | 2 (+4d) | 3 (+14d) | 4 (+45d) -> Permanent Vault | Append "~" to a date postponed by Trickle-Down Credit | If era is linked, Box and Next Review both say "era" -->
-| ID | Concept & 1-Line Mental Model | Uses | State | Box | Next Review | Gap / Trap |
-| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| C1 | **[Concept Name]** — [Crisp <=12-word mental model] | — | Exposed | 1 | YYYY-MM-DD | — |
+
+| ID  | Concept & 1-Line Mental Model                       | Uses |  State  | Box | Next Review | Gap / Trap |
+| :-- | :-------------------------------------------------- | :--- | :-----: | :-: | :---------: | :--------- |
+| C1  | **[Concept Name]** — [Crisp <=12-word mental model] | —    | Exposed |  1  | YYYY-MM-DD  | —          |
 
 ## Analogies & Sensory Hooks That Clicked
-- **[Concept]:** [Analogy, mnemonic, or sensory cue] *(Limit: [Only include if analogy risks a concrete misconception])*
+
+- **[Concept]:** [Analogy, mnemonic, or sensory cue] _(Limit: [Only include if analogy risks a concrete misconception])_
 
 ## Permanent Vault (Graduated Concepts)
+
 <!-- Archival compression: once a concept passes Box 4 (+45d), delete its table row and append "ID (Name; Uses IDs; checked YYYY-MM-DD)" here. Never reuse IDs. -->
 <!-- Re-check after ~180 days. On any miss, restore the row with the same ID as Gap, Box 1. -->
-*(None yet)*
-```
+
+_(None yet)_
+
+````
 
 ---
 
@@ -220,15 +235,16 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
-```
+````
 
 ### 2. Write `LICENSE`
+
 Populate `LICENSE` with the standard MIT License text (matching `license: MIT` in `SKILL.md` and `.claude-plugin/plugin.json`):
 
 ```text
 MIT License
 
-Copyright (c) 2026 Master Anything Deeply Contributors
+Copyright (c) 2026 Unlinear
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -255,20 +271,21 @@ SOFTWARE.
 
 Do **not** commit this sample to the repository—use it to confirm how `assets/learner_progress.md` supports non-coding, multi-mode, source-grounded learning cleanly:
 
-```markdown
+````markdown
 # Learner Progress — Cooking Flavor Balance
 
 - **Goal:** Taste any home-cooked soup, sauce, or stir-fry and fix flatness in under 30 seconds without a recipe
-- **Primary Mode:** Perceptual *(Secondary: Physical)*
+- **Primary Mode:** Perceptual _(Secondary: Physical)_
 - **Level & Switch:** Intermediate
 - **Transfer Anchors:** Audio mixing (EQ lows/mids/highs), Photography contrast
 - **Active Artifact / Mission:** Weekly 3-minute Tasting Calibration (2-spoon A/B adjustment before serving dinner)
 - **Deferred Extract Queue:** Salt Fat Acid Heat — Ch 4 Heat (Browning vs. Steaming), Ch 5 Balancing Emulsions
 - **Current Milestone:** Milestone 3 of 4
-- **Resume Hook:** Balancing bitterness vs. sweetness in charred vegetables | **Cliffhanger:** Why does a tiny pinch of salt make bitter coffee taste *sweeter* instead of salty?
+- **Resume Hook:** Balancing bitterness vs. sweetness in charred vegetables | **Cliffhanger:** Why does a tiny pinch of salt make bitter coffee taste _sweeter_ instead of salty?
 - **Last Session:** 2026-12-18
 
 ## Spatial Map (Advance Organizer)
+
 ```text
 [Salt: Volume Knob] ──▶ unlocks aroma & suppresses bitterness
         │
@@ -278,28 +295,34 @@ Do **not** commit this sample to the repository—use it to confirm how `assets/
                                                 ▼
                                     [Heat / Sweet: Contrast]
 ```
+````
 
 ## 80/20 Roadmap (Quick-Win First)
+
 - [x] Milestone 1: Diagnose "flat" vs. "under-salted" using the 2-spoon Acid/Salt split test
 - [x] Milestone 2: Fat vs. Acid tension (cutting richness without turning a dish sour)
 - [ ] Milestone 3: Bitterness, Sweetness & Maillard depth + Directness test (cook & adjust for 1 real diner)
 - [ ] Milestone 4: Live multi-lever rescue across 3 mystery imbalance scenarios
 
 ## Knowledge Map (Markdown FIRe)
-| ID | Concept & 1-Line Mental Model | Uses | State | Box | Next Review | Gap / Trap |
-| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| C2 | **Acid as Brightness** [Src: Ch 3 p.94] — Sharpens muted flavors like treble EQ | C1 | Proven | 3 | 2027-01-01 | — |
-| C3 | **Fat Coats Palate** [Src: Ch 2 p.61] — Carries aromatics; excess needs acid | C1 | Proven | 2 | 2026-12-22 | Added more salt instead of acid |
-| C4 | **Acid-Fat Equilibrium** — Heavy cream/oil dishes taste flat without acid | C2, C3 | Exposed | 1 | 2026-12-19 | Over-corrected with vinegar |
-| C5 | **Salt Suppresses Bitterness** — Sodium ions block bitter taste receptors | C1 | Gap | 1 | 2026-12-19 | Thought sugar was only fix |
+
+| ID  | Concept & 1-Line Mental Model                                                   | Uses   |  State  | Box | Next Review | Gap / Trap                      |
+| :-- | :------------------------------------------------------------------------------ | :----- | :-----: | :-: | :---------: | :------------------------------ |
+| C2  | **Acid as Brightness** [Src: Ch 3 p.94] — Sharpens muted flavors like treble EQ | C1     | Proven  |  3  | 2027-01-01  | —                               |
+| C3  | **Fat Coats Palate** [Src: Ch 2 p.61] — Carries aromatics; excess needs acid    | C1     | Proven  |  2  | 2026-12-22  | Added more salt instead of acid |
+| C4  | **Acid-Fat Equilibrium** — Heavy cream/oil dishes taste flat without acid       | C2, C3 | Exposed |  1  | 2026-12-19  | Over-corrected with vinegar     |
+| C5  | **Salt Suppresses Bitterness** — Sodium ions block bitter taste receptors       | C1     |   Gap   |  1  | 2026-12-19  | Thought sugar was only fix      |
 
 ## Analogies & Sensory Hooks That Clicked
+
 - **Salt vs. Acid:** Salt is the master volume knob; acid is the high-shelf EQ boost.
 - **2-Spoon Test:** Pull two spoonfuls into small bowls—add 1 drop lemon to A, 1 pinch salt to B, taste side-by-side before touching the pot.
 
 ## Permanent Vault (Graduated Concepts)
+
 C1 (Salting in Layers; Uses —; checked 2026-12-18)
-```
+
+````
 
 ---
 
@@ -323,7 +346,7 @@ test ! -d mcp-configs && echo "OK: no mcp-configs/ (era link uses files, not MCP
 
 # 3. Verify all 6 Modes, Deferred Extract Queue, [Src:], FIRe columns & Permanent Vault exist in asset template
 grep -E "Interpersonal|Deferred Extract Queue|\[Src:|Knowledge Map \(Markdown FIRe\)|Permanent Vault|Cliffhanger" .agents/skills/mad/assets/learner_progress.md
-```
+````
 
 ---
 
