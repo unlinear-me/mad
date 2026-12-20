@@ -12,11 +12,10 @@ Updated: `2026-12-20`
 - **Config C — Stateless Web UI (`web-ui/mad-prompt.md`, verbatim 3,952 chars), 1-run AGY sweep: `11/12` full PASS + `1/12` minor nit** — Tests 1, 2A, 2B, 3, 4, 7, 8, 9, 11 (`"save for era"`), 12, 13A, 14A PASS; Test 10 passed offline/controls/`🤔`/`@media print`/a11y (omitted `<meta name="mad-toy">` and `prefers-reduced-motion` because the condensed `<4k` prompt doesn't name them).
 - `mad.zip` build verified (`38,970` bytes, 7 canonical files at 1-level `mad/`, `evals/` excluded).
 - **Test 10 live headless Brave CDP audit PASS** (`0` console errors, `0` exceptions, `0` external network requests, bet-lock `inert` verified, revealed `$799` vs `$1,200` delta, `0%`=`$1,500` / `12%`=`$604`, `375px` mobile `overflow=false`, crisp white-paper landscape print preview). Fixed `@media print` in `references/visuals.md` so landscape PDF prints to **`exact pages=1`** (re-verified in headless Brave).
-- **README gating check (`d:\unlinear-me\era`):** Verified `SPEC-001`–`SPEC-006` are all **`APPROVED` (not yet shipped)**. Per `docs/plan/phase_5.md`, decide whether to trim conditional `era` sections in `README.md` until `SPEC-003`/`SPEC-005` ship.
+- **README gating applied per `docs/plan/phase_5.md`:** Verified `d:\unlinear-me\era` `SPEC-001`–`SPEC-006` are all **`APPROVED` (not yet shipped)**, so removed *Recall With the AI Off*, Path C `era` steps, and the `Import from MAD` / `Copy for MAD` copy-paste row from `README.md` (keeping the Anki export paragraph) until `SPEC-003`/`SPEC-005` ship.
 - **GitHub repo check:** `unlinear-me/mad` does not exist on GitHub yet (`gh repo view unlinear-me/mad` returned not found).
 
 ## Open Before `v1.0.0` Release (Requires Human Time / Decisions / External Accounts)
-- [ ] **README gating decision:** Confirm whether to trim conditional `era` sections (`Recall With the AI Off`, Path C `era` steps, `Import from MAD` / `Copy for MAD`) from `README.md` until `era` `SPEC-003` and `SPEC-005` ship.
 - [ ] **Full 5-run release matrix** + LearnLM 0–10 scoring (fill `evals/stress_tests.md` Section 5; currently 1-run verified).
 - [ ] **Config D (Blind Baseline A/B):** 6 delta tests (2, 3, 7, 8, 9, 13) run 5× each from a clean directory outside the repo, blind-graded by a **human** (or non-Gemini model family).
 - [ ] **21-day cross-domain dogfooding** + Step 1A plain-AI comparison (fill `evals/stress_tests.md` Section 7).

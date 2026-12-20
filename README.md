@@ -9,7 +9,6 @@ Chat tutors tend to share the same blind spots: **they keep no record of which c
 * **Zero Homework Fatigue & Zero Passive-Click Trap:** Replaces both essay interrogation and mindless A/B clicking with a **3-Tier Micro-Constructive Rhythm** (35% Snap Checks, 50% *"why in 5 words"* / `TODO(human)`, 15% deep retrieval), **Conversational Uptake**, and **Curiosity Cliffhangers**.
 * **Hierarchical Long-Term Memory (Zero-Code Markdown FIRe):** Tracks what you've actually *proven* (not just read) in one clean Markdown file per topic. An idea counts as proven only when you recall it yourself on a later day, and failing a foundation flags everything built on it (`⚠️`).
 * **An Open Record You Can Check:** Every question, its answer key, and your own words go into a plain log file you own, so *"you know this"* always has a reason behind it.
-* **Recall With the AI Off (Optional, With era):** Link the [era](https://github.com/unlinear-me/era) desktop app and your reviews show up on the day they're due, answered with no AI in reach. Whatever you miss twice comes back to MAD, starting from your actual wrong answer.
 * **True All-Rounder 6-Mode Engine:** Adapts natively across **Conceptual**, **Procedural**, **Perceptual/Taste**, **Physical/Motor**, **Declarative**, and **Interpersonal/Live Decision** skills—plus Multimodal photo critique and Milestone 3–4 real-world **"Leave the Chat" Directness Gates**.
 * **Zero-CDN Explorable HTML Intuition Toys:** Builds single-file offline interactive toys (`/mad visual`) with prediction gates, 1–2 sliders, optional `Prev/Next` step reveal, and 1-page `@media print` PDF export—degrading cleanly to Mermaid or 80-char terminal ASCII.
 
@@ -94,23 +93,7 @@ npx skills add unlinear-me/mad
   * **Claude's desktop app (paid plans):** connect the folder when you start a Cowork task.
   * **Other agents:** allow the folder in their own settings, or let MAD use `./mad-learning/` inside the project.
 
-### Path C — Optional: Let era Handle the Reviews (2 Minutes)
-Reviews only work if you come back for them. If your AI app can schedule prompts, MAD offers to set a reminder. [era](https://github.com/unlinear-me/era), a free desktop app, goes further: it knows what is due, asks you without AI, and keeps the record:
-1. Complete **Path B**.
-2. Install era, then turn on **Settings $\rightarrow$ Connect MAD** and accept `~/mad-learning`.
-3. Learn as usual. From the next day, era adds a short task such as *"Recall 4 ideas from SQL joins, 6 min"*. You answer without AI, see the answer key, and mark yourself.
-4. Miss an idea on two days in a row and era adds *"Fix LEFT JOIN with MAD"*. MAD opens with what you actually wrote.
-
-**Where the link works:** era can only see files on the same computer.
-
-| You use MAD in | era link |
-| :--- | :--- |
-| Claude Code, Codex, Antigravity CLI, Cursor, running locally | Automatic, once the agent may write to `~/mad-learning` (see Path B) |
-| An app that may only write inside the current project | Allow it to use `~/mad-learning`, or choose that project's `mad-learning` folder in era |
-| ChatGPT, Claude, or Gemini on the web, even with the full skill; cloud coding agents | Copy and paste: say *"save for era"*, then use **Import from MAD** in era. **Copy for MAD** brings your misses back |
-
-The two apps share files in that one folder and nothing else: no server and no account. era never puts your activity log there. Turn the link off and MAD goes back to its own schedule.
-
+### Path C — Optional: Export to Anki
 **Prefer Anki?** Say *"export Anki cards"* at save time for a `.txt` file (File $\rightarrow$ Import). It's one-way: MAD can't see your Anki reviews. In Anki, press **`Again`** when you miss a card, never `Hard`, which counts as a pass.
 
 ---
@@ -153,7 +136,7 @@ You never need to memorize commands—natural language always works. These **4 o
 ## Honest Scope Boundaries (What This Will and Won't Do)
 
 * **Will do:** Prune 50–70% of study noise, teach across 6 universal human skill modes, build zero-CDN interactive intuition toys, and keep an honest, readable record of what you've proven.
-* **Won't do:** Replace real-world deliberate practice (Milestone 3–4 pushes you *out* of chat via Directness Gates), watch your form during physical practice (stop if something hurts, and get in-person coaching for risky skills), remind you to review by itself (it can offer your AI app's reminder, or leave it to era), grant photographic recall of arbitrary trivia without spaced retrieval, promise a specific learning speed-up, or run custom backend servers, databases, or telemetry.
+* **Won't do:** Replace real-world deliberate practice (Milestone 3–4 pushes you *out* of chat via Directness Gates), watch your form during physical practice (stop if something hurts, and get in-person coaching for risky skills), remind you to review by itself (it can offer your AI app's reminder), grant photographic recall of arbitrary trivia without spaced retrieval, promise a specific learning speed-up, or run custom backend servers, databases, or telemetry.
 
 ---
 
