@@ -1,0 +1,9 @@
+{
+  "name": "mad",
+  "version": "1.0.0",
+  "description": "Universal 6-mode personal mastery tutor with evidence-based memory, an open learning log, and zero-CDN explorable HTML toys.",
+  "license": "MIT",
+  "skills": [
+    "./.agents/skills/mad"
+  ]
+}

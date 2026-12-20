@@ -1,0 +1,8 @@
+---
+description: Teaches any skill or topic so it sticks. Use when the user says teach me, help me learn, study, practice, quiz me, or resumes a topic. Do NOT use for quick lookups or urgent fixes.
+alwaysApply: false
+---
+
+Follow the canonical skill definition in `.agents/skills/mad/SKILL.md` strictly.
+
+Load progressive-disclosure reference modules from `.agents/skills/mad/references/` (`recall-anki.md`, `learning-log.md`, `visuals.md`, `filter.md`, `apply.md`) only when their routing conditions in `SKILL.md` trigger. Persist per-topic learner state to `~/mad-learning/<topic-slug>.md` using `.agents/skills/mad/assets/learner_progress.md`.

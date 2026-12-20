@@ -1,0 +1,9 @@
+# Fallback learner state, generated HTML toys & dogfood logs (normally in ~/mad-learning/)
+mad-learning/
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
