@@ -95,8 +95,10 @@ Every generated `.html` file **must** obey all 10 engineering rules:
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
   @media (max-width:620px) { .stage { grid-template-columns:1fr; } }
   @media print {
-    @page { size: landscape; margin: 12mm; }
-    body, main, .prompt { background:#fff !important; color:#0f172a !important; box-shadow:none; }
+    @page { size: landscape; margin: 10mm; }
+    body, main, .prompt { background:#fff !important; color:#0f172a !important; box-shadow:none; padding:0; max-width:none; }
+    main { padding:8px; } p, #result, .muted { color:#0f172a !important; }
+    .stage svg { max-height:75mm; width:auto; margin:0 auto; }
     .controls, .stepper, .no-print { display:none !important; }
   }
 </style>
