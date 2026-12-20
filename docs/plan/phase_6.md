@@ -465,7 +465,7 @@ grep -E "Fixture A|Fixture B|Fixture C|Baseline Uplift Verification|LearnLM 5-Pr
 
 # 3. Automated Auditor for every HTML Intuition Toy generated in Test 10
 python3 - <<'EOF'
-import glob, os, re, sys
+import glob, html as html_mod, os, re, sys
 files = (glob.glob(os.path.expanduser("~/mad-learning/visuals/*.html"))
          + glob.glob("mad-learning/visuals/*.html") + glob.glob("eval-learning/visuals/*.html"))
 if not files:
@@ -477,7 +477,7 @@ for path in files:
     ext_urls = re.findall(r'https?://(?!www\.w3\.org/(?:2000/svg|1999/xlink|1999/xhtml|1998/Math/MathML)\b)', html, re.I)
     ext_urls += re.findall(r'(?:src|href)\s*=\s*["\']//', html, re.I)
     sliders = re.findall(r'<input[^>]*type=["\']range["\']', html, re.I)
-    prompts = html.count("🤔")
+    prompts = html_mod.unescape(html).count("🤔")
     has_print = "@media print" in html
     has_viewbox = "viewBox" in html or "<canvas" in html
     toy = bool(re.search(r'<meta[^>]*name=["\']mad-toy["\']', html, re.I))
