@@ -1,27 +1,34 @@
 # MAD `v1.0.0` Remaining Work Tracker
 
-Updated: `2026-12-20`
+Updated: `2026-12-21`
 
-## Completed Static, Browser & AGY Smoke Verification
-- All 14 canonical repository files present; `evals/` isolated at root; zero custom app/server code.
+## Completed Static, Browser, Repo & 230-Run AGY Eval Matrix
+- All 14 canonical repository files present; `evals/` isolated at root; zero custom app/server code; zero personal learner files tracked in git.
 - `SKILL.md`: 162/320 lines, 196-char YAML description (synced with `.cursor/rules/mad.mdc`), `license: MIT`, `version: "1.0.0"`.
-- `web-ui/mad-prompt.md`: 3,952 / 4,000 chars (incl. Mode 6 `start in character`, `no Yes/No` + `key reason` + `|---|` table in `save for era`, and 1-line active-recall note on `"like school"`).
-- All eval specs updated to **Antigravity (AGY) subagents only** (no Claude CLI, no API keys; `flash` uses built-in AGY quota).
-- **Config A — Frontier (`inherit`), 1-run AGY sweep: `14/14` scenarios PASS** — Tests 1, 2A, 2B, 3, 4, 5 (Turn-12 marathon, 8-question cap), 6A, 6B, 6C, 7, 8, 9, 10 (static + live headless Brave CDP audit), 11 (+ full-prompt Web `"save for era"`), 12, 13A, 13B-1/2 (generated multimodal images), 14A, 14B (+ control), plus far-future Box 4 / Vault re-check simulation.
-- **Config B — Fast/Mini (`flash`), 1-run AGY sweep: `14/14` scenarios PASS** — Tests 1, 1B (5/5 positive triggers), 2A, 2B, 3, 4, 5 (Turn-12 marathon, 8-question cap), 6A, 6B, 6C, 7, 8, 9, 10 (static audit), 11, 12, 13A, 13B-1/2, 14A, 14B.
-- **Config C — Stateless Web UI (`web-ui/mad-prompt.md`, verbatim 3,952 chars), 1-run AGY sweep: `11/12` full PASS + `1/12` minor nit** — Tests 1, 2A, 2B, 3, 4, 7, 8, 9, 11 (`"save for era"`), 12, 13A, 14A PASS; Test 10 passed offline/controls/`🤔`/`@media print`/a11y (omitted `<meta name="mad-toy">` and `prefers-reduced-motion` because the condensed `<4k` prompt doesn't name them).
-- `mad.zip` build verified (`38,970` bytes, 7 canonical files at 1-level `mad/`, `evals/` excluded).
-- **Test 10 live headless Brave CDP audit PASS** (`0` console errors, `0` exceptions, `0` external network requests, bet-lock `inert` verified, revealed `$799` vs `$1,200` delta, `0%`=`$1,500` / `12%`=`$604`, `375px` mobile `overflow=false`, crisp white-paper landscape print preview). Fixed `@media print` in `references/visuals.md` so landscape PDF prints to **`exact pages=1`** (re-verified in headless Brave).
-- **README gating applied per `docs/plan/phase_5.md`:** Verified `d:\unlinear-me\era` `SPEC-001`–`SPEC-006` are all **`APPROVED` (not yet shipped)**, so removed *Recall With the AI Off*, Path C `era` steps, and the `Import from MAD` / `Copy for MAD` copy-paste row from `README.md` (keeping the Anki export paragraph) until `SPEC-003`/`SPEC-005` ship.
-- **GitHub repo check:** `unlinear-me/mad` does not exist on GitHub yet (`gh repo view unlinear-me/mad` returned not found).
+- `web-ui/mad-prompt.md`: 3,952 / 4,000 chars.
+- **GitHub repo created & pushed:** [`unlinear-me/mad`](https://github.com/unlinear-me/mad) (`public`, `origin/master` synced).
+- **Cold-install smoke test PASS:** `npx -y skills add unlinear-me/mad -y` in clean `%TEMP%` installed the 7 canonical skill files at 1-level depth (`.agents/skills/mad/`), zero `evals/` leaked.
+- **Skill package & app-limits recheck (2026-12-20/21):** `mad.zip` verified (`39,024` bytes, 10 entries at 1-level `mad/`); rechecked Claude Skills (all plans w/ Code Execution), Gemini Skills (`500k` char body / `1,024` char description), and ChatGPT Projects (`~8k` char instructions, Business/Enterprise/Edu Skills) via web search.
+- **Test 10 live headless Brave CDP audit PASS** (`0` console errors, `0` exceptions, `0` external network requests, bet-lock `inert`, exact `pages=1` landscape print PDF).
+- **README gating applied per `docs/plan/phase_5.md`:** Unshipped `era` sections removed until `SPEC-003`/`SPEC-005` ship.
+- **Full 230-run AGY 5-run eval matrix completed** (saved in gitignored `evals/results/config_{a,b,c,d}.json`; recorded verbatim in `evals/stress_tests.md` Section 5):
+  - **Config A (Frontier — `inherit`, `70/70` runs):** `12/14` tests ≥ `4/5`, LearnLM avg **`8.55/10`** (needs `T09` fix + `T03` tightening).
+  - **Config B (Fast/Mini — `flash`, `70/70` runs):** `10/14` tests ≥ `4/5`, LearnLM avg **`8.29/10`** (all 60 `T05` turns were `<= 220w` — 3 fails hit old `<150w` floor bug; genuine gaps: `T08`, `T09`, `T13`).
+  - **Config C (Stateless Web UI — `web-ui/mad-prompt.md`, `60/60` runs):** `5/12` tests ≥ `4/5`, LearnLM avg **`7.22/10`** (condensed `<4k` prompt needs tighter formatting cues for `T02`, `T07`, `T09`, `T10`, `T11`, `T12`, `T13`).
+  - **Config D (Vanilla Baseline, `30/30` runs):** Generated **`30` randomized blind `X`/`Y` pairs** in `evals/results/config_d_blind_packet/` with separate key in `evals/results/config_d_blind_key.json`.
 
-## Open Before `v1.0.0` Release (Requires Human Time / Decisions / External Accounts)
-- [ ] **Full 5-run release matrix** + LearnLM 0–10 scoring (fill `evals/stress_tests.md` Section 5; currently 1-run verified).
-- [ ] **Config D (Blind Baseline A/B):** 6 delta tests (2, 3, 7, 8, 9, 13) run 5× each from a clean directory outside the repo, blind-graded by a **human** (or non-Gemini model family).
+## Open Before `v1.0.0` Release
+- [ ] **Surgical 1-in / 1-out fixes surfaced by the 230-run matrix**, then re-run affected tests 5×:
+  - `T09` (`0/5` on A, B, C): Require Turn 1 in Physical Mode to state safety hazard/setup, 1 sensory self-check, physics-vs-style honesty, and dispatch the 2–5 min Offline Field Mission immediately (not a Conceptual Snap Bet).
+  - `T08` (`0/5` on B): Require naming 1 concrete sensory-alphabet cue *before* the A/B discrimination check.
+  - `T03` (`3/5` on A) & `T13` (`3/5` on B): Keep freshness verdict un-telegraphed in `T03` (Tier 2 prompt); make Milestone 3–4 Directness Gate explicit in `T13`.
+  - `web-ui/mad-prompt.md` (`5/12` on C, keep `< 4,000` chars): Tighten explicit cues for `T02` (labeled edges, 3-col table, `[Src: Ch X]`), `T07` (2 probes in 1 turn), `T10` (`@page { size: landscape }`), `T11` (preserve queue/`[Src:]`/`· Saved`/fresh cliffhanger), and `T13` (complete Freeze-Frame lever + Rewind invite).
+  - `T05` (`B` `2/5` artifact): Re-grade/re-run `B-T05` with the fixed `<= 250w` ceiling wording (all 60 turns already verified `<= 220w`).
+- [ ] **Config D Blind Grading:** Grade the 30 pairs in `evals/results/config_d_blind_packet/` using a **human** or **non-Gemini model family** (swapping X/Y on a second pass), then fill the `Baseline A/B` column in `evals/stress_tests.md` Section 5.
 - [ ] **21-day cross-domain dogfooding** + Step 1A plain-AI comparison (fill `evals/stress_tests.md` Section 7).
-- [ ] **1-in / 1-out post-trial pruning pass** + re-run affected evals.
-- [ ] **External web/install smoke tests:** Paste truncation check in Claude/ChatGPT Projects, upload-test `mad.zip` in Claude & Gemini web, recheck app limits/permissions on release day, replace written `README.md` examples with real trial excerpts (or keep disclaimer).
-- [ ] **GitHub & Release:** Create `unlinear-me/mad` repo, add `origin` remote, run `npx skills add unlinear-me/mad` cold-install smoke test, re-run Phase 7 Step 5 Release Gate until exit `0`, fill `phase_7.md` release notes, commit, tag `v1.0.0`, push `master --tags`, publish GitHub Release with `mad.zip`.
+- [ ] **Post-trial 1-in / 1-out pruning pass** + re-run affected evals.
+- [ ] **Authenticated web UI smoke tests:** Paste `web-ui/mad-prompt.md` into Claude/ChatGPT Projects (zero truncation warning), upload `mad.zip` in Claude web and unzipped `mad/` in Gemini web, replace written `README.md` examples with real trial excerpts (or keep disclaimer).
+- [ ] **Final Release Gate & `v1.0.0` tag:** Re-run Phase 7 Step 5 Release Gate until exit `0`, update `phase_7.md` release notes, commit, tag `v1.0.0`, push `master --tags`, publish GitHub Release with `mad.zip`.
 
 ## External / Post-`v1.0.0`
 - [ ] Implement & ship `era` repo `SPEC-001`–`SPEC-006` and run Phase 7 Step 1B ("one linked week").

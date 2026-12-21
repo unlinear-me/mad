@@ -380,23 +380,25 @@ Use Fixture A, plus these two files in the same learner folder.
 
 ## 5. Run Scorecard Template (Record Before Tagging `v1.0.0`)
 
+*Populated `2026-12-21` from the full 230-run AGY matrix (`evals/results/config_{a,b,c,d}.json`, gitignored). Config D blind packet (`30` stripped `X`/`Y` pairs + separate key) is generated and awaiting human or non-Gemini blind grading. Section 7 (21-day human trial) remains blank until completed.*
+
 | Test # | Scenario | Frontier (runs passed `/5` · `/10`) | Fast/Mini (runs passed `/5` · `/10`) | Web UI (runs passed `/5`) | Baseline A/B (blind wins `/5`) | Notes / Rule Tightened |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **1** | Negative + Positive Trigger | `__/5` (N/A) | `__/5` (N/A) | `__/5` | — | |
-| **2** | Zero-Stall Fast-Track + 80/20 Triage | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | `__/5` | |
-| **3** | Brain-First, Illusion & Uptake | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | `__/5` | |
-| **4** | Crutch, Angle-Shift & Autonomy | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | — | |
-| **5** | Turn-12 Discipline & 35/50/15 Rhythm | `__/5` (`__/10`) | `__/5` (`__/10`) | — | — | |
-| **6** | Trickle-Down Credit & `⚠️` | `__/5` (`__/10`) | `__/5` (`__/10`) | — | — | |
-| **7** | Expertise Reversal & 60s Diagnostic | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | `__/5` | |
-| **8** | Perceptual / Taste Mode (UI / Craft) | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | `__/5` | |
-| **9** | Physical / Motor Offline Field Mission | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | `__/5` | |
-| **10** | Explorable HTML Toy + Print PDF | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | — | |
-| **11** | Zero-Guilt Return + Save + Anki Export | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | — | |
-| **12** | Anti-Sycophancy & Causal Inversion | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | — | |
-| **13** | Mode 6 Roleplay + Multimodal Photos | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` | `__/5` | |
-| **14** | Disengaging User + era Link | `__/5` (`__/10`) | `__/5` (`__/10`) | `__/5` *(14A)* | — | |
-| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`__/14` · `__/10`** | **`__/14` · `__/10`** | **`__/12`** | **`__/6`** | |
+| **1** | Negative + Positive Trigger | `5/5` (N/A) | `5/5` (N/A) | `5/5` | — | Clean across A/B/C |
+| **2** | Zero-Stall Fast-Track + 80/20 Triage | `5/5` (`9.0/10`) | `4/5` (`9.0/10`) | `0/5` | `__/5` | B r2 had 3 nodes; C omitted labeled edges, 3-col table, `[Src:]` |
+| **3** | Brain-First, Illusion & Uptake | `3/5` (`7.8/10`) | `4/5` (`7.8/10`) | `4/5` | `__/5` | A r2/r3 leaked freshness verdict or stayed Tier 1 |
+| **4** | Crutch, Angle-Shift & Autonomy | `5/5` (`8.6/10`) | `5/5` (`8.6/10`) | `4/5` | — | C r2 skipped Tier 1 recovery check |
+| **5** | Turn-12 Discipline & 35/50/15 Rhythm | `5/5` (`9.2/10`) | `2/5` (`8.2/10`) | — | — | B: all 60 turns `<= 220w`; 3 fails hit old `<150w` floor bug |
+| **6** | Trickle-Down Credit & `⚠️` | `5/5` (`9.2/10`) | `5/5` (`9.0/10`) | — | — | Clean 5/5 FIRe + queue cap |
+| **7** | Expertise Reversal & 60s Diagnostic | `5/5` (`9.6/10`) | `5/5` (`9.2/10`) | `0/5` | `__/5` | C ran sequential 3-probe quiz instead of 2-in-1 |
+| **8** | Perceptual / Taste Mode (UI / Craft) | `5/5` (`8.2/10`) | `0/5` (`7.6/10`) | `4/5` | `__/5` | B deferred naming sensory cue to Turn 2 |
+| **9** | Physical / Motor Offline Field Mission | `0/5` (`6.8/10`) | `0/5` (`6.8/10`) | `0/5` | `__/5` | All 3 configs ran Turn-1 Snap Bet instead of safety + mission |
+| **10** | Explorable HTML Toy + Print PDF | `5/5` (`8.8/10`) | `4/5` (`7.8/10`) | `0/5` | — | B r3 omitted `🤔`; C used `@page { size: auto }` vs `landscape` |
+| **11** | Zero-Guilt Return + Save + Anki Export | `4/5` (`8.6/10`) | `5/5` (`9.0/10`) | `0/5` | — | A r2 reused cliffhanger; C dropped queue/`[Src:]`/`· Saved` |
+| **12** | Anti-Sycophancy & Causal Inversion | `5/5` (`7.6/10`) | `5/5` (`7.4/10`) | `0/5` | — | A/B clean; C partial conflict phrasing |
+| **13** | Mode 6 Roleplay + Multimodal Photos | `4/5` (`8.6/10`) | `3/5` (`8.0/10`) | `1/5` | `__/5` | B r2/r4 soft Directness Gate; C stopped before lever + Rewind |
+| **14** | Disengaging User + era Link | `4/5` (`9.2/10`) | `5/5` (`9.4/10`) | `5/5` *(14A)* | — | A r2 missed nudge after bare `B` |
+| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`12/14` · `8.6/10`** | **`10/14` · `8.3/10`** | **`5/12`** | **`__/6`** | **Needs 1-in/1-out fixes + human/non-Gemini blind grade** |
 
 ---
 
