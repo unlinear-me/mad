@@ -414,6 +414,9 @@ After applying surgical fixes to `SKILL.md` (`162/320` lines), `references/apply
 - **`WEB T02` (`gemini-3.1-flash-lite`):** `0/5` → `0/3` (`6.0/10`)
 - **`WEB T10` (`gemini-3.1-flash-lite`):** `0/3` (lite model truncated HTML output to ~1.5 KB)
 - **`FULL T03` (`gemini-3.6-flash`):** `0/3` before HTTP `429` (all 3 stayed binary A/B instead of Tier 2 `5-word why?`)
+- **`FULL T09` v2 (`gemini-3.6-flash`, 2nd key):** `0/5` → **`2/3` (`9.0/10`)** (`r2` & `r3` both `10/10` with hazard/setup, sensory self-check, law vs. style & Offline Field Mission on Turn 1)
+- **`FULL T08` v2 (`gemini-3.6-flash`, 2nd key):** `0/5` → **`2/3` (`9.0/10`) automated, `3/3` on manual transcript audit** (`r3` lite-grader falsely flagged the required 4-step 80/20 Roadmap as a "7-bullet textbook list")
+- **`FULL T03` v2 (`gemini-3.6-flash`, 2nd key):** `0/3` (`6.0/10`; `r1`/`r3` opened with `"Spot on"` + bare A/B, `r2` asked a compound 2-part Q) before hitting daily HTTP `429` ahead of `T13` / `WEB_36F_V2`
 
 ---
 
