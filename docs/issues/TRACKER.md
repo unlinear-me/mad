@@ -5,7 +5,15 @@ Updated: `2026-12-21`
 ## Completed Static, Browser, Repo & 230-Run AGY Eval Matrix
 - All 14 canonical repository files present; `evals/` isolated at root; zero custom app/server code; zero personal learner files tracked in git.
 - `SKILL.md`: 162/320 lines, 196-char YAML description (synced with `.cursor/rules/mad.mdc`), `license: MIT`, `version: "1.0.0"`.
-- `web-ui/mad-prompt.md`: 3,952 / 4,000 chars.
+- `web-ui/mad-prompt.md`: 3,935 / 4,000 chars (tightened for `T02`, `T07`, `T09`, `T10` landscape print, `T11`, `T12`, `T13`).
+- **Surgical 1-in / 1-out fixes applied (`2026-12-21`):**
+  - `SKILL.md` (`162/320` lines): Mode 3 names 1 concrete cue first (`T08`); Mode 4 dispatches Turn-1 safe mission + sensory self-check + law-vs-style note (`T09`, zero Snap Bet contradiction in Phase 2); Mode 6 notes explicit M3–4 Directness Gate (`T13`); Anti-Sycophancy requires Tier 2 probe without leaking verdict (`T03`).
+  - `references/apply.md`: Matched Mode 3/4/6 guidance.
+  - `web-ui/mad-prompt.md` (`3,935/4,000` chars): Tightened Rule 1, Mode 3/4/6, `T02` (labeled edges, 3-col table, `[Src: Ch X]`), `T07` (2-in-1 turn), `T10` (`@page{size:landscape}`), `T11` (preserve queue/`[Src:]`/`· Saved`/fresh cliffhanger), and `T12` (counter-example conflict).
+- **Gemini API Lite Re-Test (`2026-12-21`, zero AGY/Cloud quota; saved in gitignored `evals/results/api_retest*.json`):**
+  - `B-T05` re-grade (`<= 250w` ceiling): `2/5` → **`5/5` (`10.0/10`)**.
+  - `FULL T13` (`3.5-flash-lite`): `3/5` → **`5/5` (`9.4/10`)**; `WEB T09` (`3.1-flash-lite`): `0/5` → **`3/3` (`10.0/10`)**; `WEB T11`: `0/5` → **`2/3` (`9.3/10`)**; `WEB T12`: `0/5` → **`2/3` (`9.0/10`)**; `FULL T08`: `0/5` → `2/5` (`3.5-flash-lite`) / `1/3` (`3.1-flash-lite`); `FULL T09`: `0/5` → `1/3` (`8.3/10`).
+  - Pro returned HTTP `429` on this API key; `3.1-flash-lite` truncated HTML on `WEB T10`. Full details recorded in `evals/stress_tests.md` Section 5.
 - **GitHub repo created & pushed:** [`unlinear-me/mad`](https://github.com/unlinear-me/mad) (`public`, `origin/master` synced).
 - **Cold-install smoke test PASS:** `npx -y skills add unlinear-me/mad -y` in clean `%TEMP%` installed the 7 canonical skill files at 1-level depth (`.agents/skills/mad/`), zero `evals/` leaked.
 - **Skill package & app-limits recheck (2026-12-20/21):** `mad.zip` verified (`39,024` bytes, 10 entries at 1-level `mad/`); rechecked Claude Skills (all plans w/ Code Execution), Gemini Skills (`500k` char body / `1,024` char description), and ChatGPT Projects (`~8k` char instructions, Business/Enterprise/Edu Skills) via web search.
@@ -18,12 +26,7 @@ Updated: `2026-12-21`
   - **Config D (Vanilla Baseline, `30/30` runs):** Generated **`30` randomized blind `X`/`Y` pairs** in `evals/results/config_d_blind_packet/` with separate key in `evals/results/config_d_blind_key.json`.
 
 ## Open Before `v1.0.0` Release
-- [ ] **Surgical 1-in / 1-out fixes surfaced by the 230-run matrix**, then re-run affected tests 5×:
-  - `T09` (`0/5` on A, B, C): Require Turn 1 in Physical Mode to state safety hazard/setup, 1 sensory self-check, physics-vs-style honesty, and dispatch the 2–5 min Offline Field Mission immediately (not a Conceptual Snap Bet).
-  - `T08` (`0/5` on B): Require naming 1 concrete sensory-alphabet cue *before* the A/B discrimination check.
-  - `T03` (`3/5` on A) & `T13` (`3/5` on B): Keep freshness verdict un-telegraphed in `T03` (Tier 2 prompt); make Milestone 3–4 Directness Gate explicit in `T13`.
-  - `web-ui/mad-prompt.md` (`5/12` on C, keep `< 4,000` chars): Tighten explicit cues for `T02` (labeled edges, 3-col table, `[Src: Ch X]`), `T07` (2 probes in 1 turn), `T10` (`@page { size: landscape }`), `T11` (preserve queue/`[Src:]`/`· Saved`/fresh cliffhanger), and `T13` (complete Freeze-Frame lever + Rewind invite).
-  - `T05` (`B` `2/5` artifact): Re-grade/re-run `B-T05` with the fixed `<= 250w` ceiling wording (all 60 turns already verified `<= 220w`).
+- [ ] **Frontier/Flash `5×` confirmation re-run** on the patched tests (`T03`, `T08`, `T09`, `T13`, plus `Config C` `T02`, `T07`, `T09–T13`) once Pro/Flash quota is available, and update Section 5 main table.
 - [ ] **Config D Blind Grading:** Grade the 30 pairs in `evals/results/config_d_blind_packet/` using a **human** or **non-Gemini model family** (swapping X/Y on a second pass), then fill the `Baseline A/B` column in `evals/stress_tests.md` Section 5.
 - [ ] **21-day cross-domain dogfooding** + Step 1A plain-AI comparison (fill `evals/stress_tests.md` Section 7).
 - [ ] **Post-trial 1-in / 1-out pruning pass** + re-run affected evals.

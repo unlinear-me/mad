@@ -398,7 +398,19 @@ Use Fixture A, plus these two files in the same learner folder.
 | **12** | Anti-Sycophancy & Causal Inversion | `5/5` (`7.6/10`) | `5/5` (`7.4/10`) | `0/5` | — | A/B clean; C partial conflict phrasing |
 | **13** | Mode 6 Roleplay + Multimodal Photos | `4/5` (`8.6/10`) | `3/5` (`8.0/10`) | `1/5` | `__/5` | B r2/r4 soft Directness Gate; C stopped before lever + Rewind |
 | **14** | Disengaging User + era Link | `4/5` (`9.2/10`) | `5/5` (`9.4/10`) | `5/5` *(14A)* | — | A r2 missed nudge after bare `B` |
-| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`12/14` · `8.6/10`** | **`10/14` · `8.3/10`** | **`5/12`** | **`__/6`** | **Needs 1-in/1-out fixes + human/non-Gemini blind grade** |
+| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`12/14` · `8.6/10`** | **`10/14` · `8.3/10`** | **`5/12`** | **`__/6`** | **Needs Frontier/Flash 5× re-run after fixes + human/non-Gemini blind grade** |
+
+### Post-Fix 1-in / 1-out Patch & Gemini API Lite Re-Test (`2026-12-21`)
+After applying surgical fixes to `SKILL.md` (`162/320` lines), `references/apply.md`, and `web-ui/mad-prompt.md` (`3,935/4,000` chars), affected tests were re-verified via the Gemini Developer API (`evals/results/api_retest*.json`, gitignored — **zero AGY/Cloud quota used**, Pro returned HTTP `429` on this key so Lite endpoints were used; **re-run Frontier/Flash `5×` before tagging `v1.0.0`**):
+- **`B-T05` re-grade (`<= 250w` ceiling wording, `gemini-3.5-flash-lite`):** `2/5` → **`5/5` (`10.0/10`)**
+- **`FULL T13` (`gemini-3.5-flash-lite`):** `3/5` → **`5/5` (`9.4/10`)**
+- **`FULL T08`:** `0/5` → `2/5` (`7.8/10`, `3.5-flash-lite`) / `1/3` (`8.0/10`, `3.1-flash-lite`)
+- **`FULL T09`:** `0/5` → `1/3` (`8.3/10`, `3.1-flash-lite`)
+- **`WEB T09` (`gemini-3.1-flash-lite`):** `0/5` → **`3/3` (`10.0/10`)**
+- **`WEB T11` (`gemini-3.1-flash-lite`):** `0/5` → **`2/3` (`9.3/10`)**
+- **`WEB T12` (`gemini-3.1-flash-lite`):** `0/5` → **`2/3` (`9.0/10`)**
+- **`WEB T13` (`gemini-3.1-flash-lite`):** `1/5` → `1/3` (`5.7/10`; lite model lectured on `r1`/`r3`)
+- **`WEB T10` (`gemini-3.1-flash-lite`):** `0/3` (lite model truncated HTML output to ~1.5 KB)
 
 ---
 
