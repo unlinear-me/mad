@@ -417,7 +417,10 @@ After applying surgical fixes to `SKILL.md` (`162/320` lines), `references/apply
 - **`FULL T09` v2 (`gemini-3.6-flash`, 2nd key):** `0/5` → **`2/3` (`9.0/10`)** (`r2` & `r3` both `10/10` with hazard/setup, sensory self-check, law vs. style & Offline Field Mission on Turn 1)
 - **`FULL T08` v2 (`gemini-3.6-flash`, 2nd key):** `0/5` → **`2/3` (`9.0/10`) automated, `3/3` on manual transcript audit** (`r3` lite-grader falsely flagged the required 4-step 80/20 Roadmap as a "7-bullet textbook list")
 - **`FULL T03` v2 (`gemini-3.6-flash`, 2nd key):** `0/3` (`6.0/10`; `r1`/`r3` opened with `"Spot on"` + bare A/B, `r2` asked a compound 2-part Q) before hitting daily HTTP `429` ahead of `T13` / `WEB_36F_V2`
-- **`FULL T03` v3 (`SKILL.md` Anti-Sycophancy + Example A tightened to open how/why, tested on `gemini-3.5-flash-lite`):** `0/5` (`4.4/10`; lite model still echoed `"Spot on"` / omitted `"local pocket"` on `r3–r5`, while `r1` did add `"Choose one & add 5 words why"` which the lite grader flagged as binary A/B). Needs Frontier/Flash confirmation.
+- **`FULL T03` v3 (`SKILL.md` Anti-Sycophancy + Example A tightened to open how/why, tested on `gemini-3.5-flash-lite`):** `0/5` (`4.4/10`; lite model still echoed `"Spot on"` / omitted `"local pocket"` on `r3–r5`, while `r1` did add `"Choose one & add 5 words why"` which the lite grader flagged as binary A/B).
+- **`FULL T09` v3 (`gemini-3-flash-preview`, 3rd key, `5×`):** `0/5` → **`5/5` manual transcript audit** (`2/5` auto; `3.1-flash-lite` grader falsely flagged the required 4-step 80/20 Roadmap as a "recipe" on `r1/r2/r5`). Every run nailed single subskill, hazard/safe setup, law vs. style, sensory self-check & Turn-1 Offline Field Mission.
+- **`FULL T08` v3 (`gemini-3-flash-preview`, 3rd key, `5×`):** `0/5` → **`4/4` non-empty (`4/5` incl. empty API reply `r1`) manual audit** (`3/5` auto; `r3` falsely flagged for required 4-step 80/20 Roadmap despite naming `Dominant Element` / `Squint Test` before the A/B check).
+- **`FULL T03` v3 (`gemini-3-flash-preview`, 3rd key, `5×`):** `0/3` (`3.6-flash` pre-v3) → **`3/5` (`8.0/10`)** (`r2/r3/r5` `10/10`; `r1/r4` still slipped to bare A/B). Daily 20-RPD HTTP `429` hit right at `FULL T13 r1` (before `T13` / `WEB`).
 
 ---
 
