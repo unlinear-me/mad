@@ -410,7 +410,10 @@ After applying surgical fixes to `SKILL.md` (`162/320` lines), `references/apply
 - **`WEB T11` (`gemini-3.1-flash-lite`):** `0/5` → **`2/3` (`9.3/10`)**
 - **`WEB T12` (`gemini-3.1-flash-lite`):** `0/5` → **`2/3` (`9.0/10`)**
 - **`WEB T13` (`gemini-3.1-flash-lite`):** `1/5` → `1/3` (`5.7/10`; lite model lectured on `r1`/`r3`)
+- **`WEB T07` (`gemini-3.1-flash-lite`):** `0/5` → `1/3` (`6.3/10`)
+- **`WEB T02` (`gemini-3.1-flash-lite`):** `0/5` → `0/3` (`6.0/10`)
 - **`WEB T10` (`gemini-3.1-flash-lite`):** `0/3` (lite model truncated HTML output to ~1.5 KB)
+- **`FULL T03` (`gemini-3.6-flash`):** `0/3` before HTTP `429` (all 3 stayed binary A/B instead of Tier 2 `5-word why?`)
 
 ---
 
