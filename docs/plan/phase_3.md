@@ -210,10 +210,10 @@ grep -iE "manim|cdn\.jsdelivr|unpkg\.com|cdnjs|three\.min\.js|fonts\.googleapis"
 
 Phase 3 is done when every item below is verified:
 
-- [ ] `.agents/skills/mad/references/visuals.md` defines the full **3-tier Environment-Aware Rendering Ladder** (Web Canvas/Artifacts $\rightarrow$ CLI local HTML $\rightarrow$ Plain Terminal ASCII/Mermaid).
-- [ ] **10-Second Spatial Advance Organizer** enforces 4–6 nodes max, labeled causal edges, and Phase 2 zoom-in anchors.
-- [ ] **Inline Micro-Dual-Coding** triggers automatically without `/mad visual` when concepts have $>2$ moving parts and obeys the **Anti-Redundancy Rule**.
-- [ ] ***Place Your Bets*** is the only interactive toy type, its controls stay locked until the learner bets, and all 6 modes have a sensible visual without forcing a toy.
-- [ ] All **10 Anti-Bloat Engineering Contract rules** are present—including **ZERO external URLs** (SVG namespace excepted), **$\le 2$ controls**, **keyboard, contrast, and reduced-motion support**, mandatory **`🤔` bookends**, responsive SVG `viewBox`, **Step-by-Step Progressive Reveal (`← Prev` / `Next Step →`)**, and **`@media print` 1-Page Printable Board Export**.
-- [ ] CLI toys save cleanly to `~/mad-learning/visuals/<topic-slug>-<concept-slug>.html` with a crisp handoff prompt.
-- [ ] Mermaid syntax quoting hygiene and $\le 80$-char terminal ASCII rules are documented, with zero Manim or CDN dependencies.
+- [x] `.agents/skills/mad/references/visuals.md` defines the full **3-tier Environment-Aware Rendering Ladder** (Web Canvas/Artifacts $\rightarrow$ CLI local HTML $\rightarrow$ Plain Terminal ASCII/Mermaid).
+- [x] **10-Second Spatial Advance Organizer** enforces 4–6 nodes max, labeled causal edges, and Phase 2 zoom-in anchors.
+- [x] **Inline Micro-Dual-Coding** triggers automatically without `/mad visual` when concepts have $>2$ moving parts and obeys the **Anti-Redundancy Rule**.
+- [x] ***Place Your Bets*** is the only interactive toy type, its controls stay locked until the learner bets, and all 6 modes have a sensible visual without forcing a toy.
+- [x] All **10 Anti-Bloat Engineering Contract rules** are present—including **ZERO external URLs** (SVG namespace excepted), **$\le 2$ controls**, **keyboard, contrast, and reduced-motion support**, mandatory **`🤔` bookends**, responsive SVG `viewBox`, **Step-by-Step Progressive Reveal (`← Prev` / `Next Step →`)**, and **`@media print` 1-Page Printable Board Export**.
+- [x] CLI toys save cleanly to `~/mad-learning/visuals/<topic-slug>-<concept-slug>.html` with a crisp handoff prompt.
+- [x] Mermaid syntax quoting hygiene and $\le 80$-char terminal ASCII rules are documented, with zero Manim or CDN dependencies.

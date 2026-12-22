@@ -398,13 +398,13 @@ grep -niE "ankiconnect|anki mcp|leech|rated:2|notebooklm" .agents/skills/mad/ref
 
 Once every item below is verified, **start the 21-day trial in `phase_7.md`**. Phases 3–5 can then be built while it runs.
 
-- [ ] `references/learning-log.md` defines the append-only log (8 line types, keys before questions, the learner's own words, clock-based times) and every example is valid JSON.
-- [ ] `references/recall-anki.md` implements the **4-Box + `Permanent Vault`** schedule (`+1d / +4d / +14d / +45d -> Permanent`) with explicit **Early-Review Discount** eligibility windows, **Vault Re-Check & Return**, and clock-based dates (Section 1D).
-- [ ] **Trickle-Down Implicit Credit** only postpones a date, once, and never changes `Box` or `State`. **Upward Penalty Propagation (`⚠️`)** operates deterministically via the `Uses` column.
+- [x] `references/learning-log.md` defines the append-only log (8 line types, keys before questions, the learner's own words, clock-based times) and every example is valid JSON.
+- [x] `references/recall-anki.md` implements the **4-Box + `Permanent Vault`** schedule (`+1d / +4d / +14d / +45d -> Permanent`) with explicit **Early-Review Discount** eligibility windows, **Vault Re-Check & Return**, and clock-based dates (Section 1D).
+- [x] **Trickle-Down Implicit Credit** only postpones a date, once, and never changes `Box` or `State`. **Upward Penalty Propagation (`⚠️`)** operates deterministically via the `Uses` column.
 - [ ] **era link:** detection, rechecking marks, starting from the newest miss, `acceptNew`, and unlinking all behave as in Trace C, and the format matches era's `SPEC-003` field for field. The Section 4 block matches era's `SPEC-005`. `why`, `mode`, `seconds`, `sure`, `needsFix`, `fresh`, `next`, and `mission` match era's `SPEC-003` too. `SPEC-006` says how era uses them.
-- [ ] With no `~/mad-learning/era/` folder, MAD runs on its own boxes and never mentions era. It asks up to 6 due ideas a session, teaches nothing new while more than 6 stay due, and offers the app's own reminder once per topic.
-- [ ] Every new question has a `why`. Physical, Perceptual, and Interpersonal concepts have at least 1 do-it question with a safe setup and 1 observable sign.
-- [ ] **Stealth FIRe Knock-Out** (1–7d) and **Zero-Guilt Return Triage** ($>7$d) eliminate pop-quiz dread and return guilt.
-- [ ] **Matuschak's 5 Card Properties** (including **`MAX 20 WORDS ON BACK`**, no lists, no Yes/No) + **5 Conceptual Lenses + Salience Triggers** default to `#notetype:Basic` Q&A and restrict `#notetype:Cloze` strictly to syntax/vocab/formulas.
-- [ ] Hard anti-burnout cap ($\le 8$ questions/session), **6-Month Test**, strict semicolon sanitization, and the on-request `.txt` export are clearly specified.
-- [ ] `/mad save` enforces the frictionless **1-Sentence Takeaway** (skipped after milestone transfer) + **Curiosity Cliffhanger**, references `assets/learner_progress.md`, and appends the Learning Log.
+- [x] With no `~/mad-learning/era/` folder, MAD runs on its own boxes and never mentions era. It asks up to 6 due ideas a session, teaches nothing new while more than 6 stay due, and offers the app's own reminder once per topic.
+- [x] Every new question has a `why`. Physical, Perceptual, and Interpersonal concepts have at least 1 do-it question with a safe setup and 1 observable sign.
+- [x] **Stealth FIRe Knock-Out** (1–7d) and **Zero-Guilt Return Triage** ($>7$d) eliminate pop-quiz dread and return guilt.
+- [x] **Matuschak's 5 Card Properties** (including **`MAX 20 WORDS ON BACK`**, no lists, no Yes/No) + **5 Conceptual Lenses + Salience Triggers** default to `#notetype:Basic` Q&A and restrict `#notetype:Cloze` strictly to syntax/vocab/formulas.
+- [x] Hard anti-burnout cap ($\le 8$ questions/session), **6-Month Test**, strict semicolon sanitization, and the on-request `.txt` export are clearly specified.
+- [x] `/mad save` enforces the frictionless **1-Sentence Takeaway** (skipped after milestone transfer) + **Curiosity Cliffhanger**, references `assets/learner_progress.md`, and appends the Learning Log.

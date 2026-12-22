@@ -244,12 +244,12 @@ grep -niE "ankiconnect|leech|rated:2|notebooklm" .agents/skills/mad/SKILL.md || 
 
 Do not advance to `phase_2.md` until every item below is verified:
 
-- [ ] `.agents/skills/mad/SKILL.md` exists and is strictly **$\le 320$ lines** (target ~160–185 lines).
-- [ ] YAML frontmatter contains `name: mad`, `license: MIT`, `metadata: version: "1.0.0"`, and `description` **$\le 200$ characters** with an explicit negative trigger.
-- [ ] Resource Routing Table explicitly links `assets/learner_progress.md` and all 5 `references/` modules (`recall-anki.md`, `learning-log.md`, `visuals.md`, `filter.md`, `apply.md`).
-- [ ] All 9 Hard Invariants are written with reasoning (*"Do X because Y"*), including **Brain-First Polarity**, **Mastery Evidence Contract**, **35/50/15 Micro-Constructive Rhythm + Conversational Uptake**, **Expertise Reversal Switch**, **Interference Guard**, **Open-World Honesty**, **Competence Recovery**, and **Multimodal Capture Contract**.
-- [ ] Universal Auto-Router covers all **6 Modes** (Conceptual, Procedural, Perceptual/Taste, Physical/Motor, Declarative, Interpersonal/Live Decision).
-- [ ] `Gotchas` section and both dual-domain few-shot calibration dialogues are included.
-- [ ] Natural language is explicitly primary, with strictly **4 quiet shortcuts** (`/mad learn`, `/mad visual`, `/mad test`, `/mad save`) and zero banned commands or rejected anti-patterns.
-- [ ] State goes to `~/mad-learning/`, dates come from the system clock, and the physical-safety Gotcha is present.
-- [ ] A linked era is used when present (due dates, starting from the learner's wrong answer, `acceptNew`), and its absence is never mentioned.
+- [x] `.agents/skills/mad/SKILL.md` exists and is strictly **$\le 320$ lines** (target ~160–185 lines).
+- [x] YAML frontmatter contains `name: mad`, `license: MIT`, `metadata: version: "1.0.0"`, and `description` **$\le 200$ characters** with an explicit negative trigger.
+- [x] Resource Routing Table explicitly links `assets/learner_progress.md` and all 5 `references/` modules (`recall-anki.md`, `learning-log.md`, `visuals.md`, `filter.md`, `apply.md`).
+- [x] All 9 Hard Invariants are written with reasoning (*"Do X because Y"*), including **Brain-First Polarity**, **Mastery Evidence Contract**, **35/50/15 Micro-Constructive Rhythm + Conversational Uptake**, **Expertise Reversal Switch**, **Interference Guard**, **Open-World Honesty**, **Competence Recovery**, and **Multimodal Capture Contract**.
+- [x] Universal Auto-Router covers all **6 Modes** (Conceptual, Procedural, Perceptual/Taste, Physical/Motor, Declarative, Interpersonal/Live Decision).
+- [x] `Gotchas` section and both dual-domain few-shot calibration dialogues are included.
+- [x] Natural language is explicitly primary, with strictly **4 quiet shortcuts** (`/mad learn`, `/mad visual`, `/mad test`, `/mad save`) and zero banned commands or rejected anti-patterns.
+- [x] State goes to `~/mad-learning/`, dates come from the system clock, and the physical-safety Gotcha is present.
+- [x] A linked era is used when present (due dates, starting from the learner's wrong answer, `acceptNew`), and its absence is never mentioned.

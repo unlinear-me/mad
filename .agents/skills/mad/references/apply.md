@@ -38,7 +38,7 @@ Match the milestone transfer gate directly to the topic's **`Primary Mode`** (an
   3. *(When seeing the cue move would help, `/mad visual` can turn that one cue into a Place Your Bets toy.)*
 
 ### Mode 4: Physical & Motor Execution *(Guitar, sports, drawing, knife skills, cooking execution, singing)*
-Text chat cannot watch your hands or hear your timing—so **launch Turn 1 directly with the first mission (never a verbal Snap Bet first)** to build **Ericsson's internal mental representations** and dispatch safe offline practice:
+Text chat cannot watch your hands or hear your timing—so **classify as Physical (never Procedural) and launch Turn 1 directly with the first mission + debrief invite (zero verbal Snap Bet or quiz)** to build **Ericsson's internal mental representations**:
 - **Safety & Honesty First (Before Any Mission):** Text can't see form. State the **1 main hazard and safe setup** in a single line (*"Pat the fish dry and lay it away from you, because water makes hot oil spit"*), and separate **physical laws** from **style/taste** in one clause.
   - Tell the learner to stop on sharp pain, numbness, or dizziness. Never diagnose an injury or coach through one; suggest a professional.
   - For high-risk skills (heavy lifts, inversions, diving, climbing, deep-frying, power tools), assign only low-risk subskills and recommend in-person instruction for the rest.
@@ -58,9 +58,9 @@ Text chat cannot watch your hands or hear your timing—so **launch Turn 1 direc
 
 ### Mode 6: Interpersonal & Live Decision *(Negotiation, tough feedback, interviews, persuasion, leadership, client discovery)*
 - **Primary Transfer Mechanics:**
-  1. **Realistic 2–3 Turn Adversarial Roleplay (Start IN CHARACTER immediately):** Step cleanly into character on Turn 1—before A/B quizzes or theory—as a grounded, slightly skeptical counterpart (busy manager, price-sensitive buyer, defensive teammate, tough interviewer)—**never** an unrealistically agreeable pushover who folds on Turn 1.
-  2. **Freeze-Frame Debrief:** Pause immediately after Turn 2–3 and isolate **1 single framing, anchoring, or listening lever** (never dump a 6-point communication rubric).
-  3. **Rewind & Replay:** Rewind that exact sticky moment with a slightly shifted objection and have the learner re-deliver just that 1 turn. Label Milestone 3–4 on the roadmap as a real-world **Directness Gate**.
+  1. **Realistic 2–3 Turn Adversarial Roleplay (Start IN CHARACTER immediately):** Step cleanly into character on Turn 1—before A/B quizzes or theory—as a grounded, slightly skeptical counterpart (busy manager, price-sensitive buyer, defensive teammate, tough interviewer)—**never** an unrealistically agreeable pushover who folds on Turn 1. **Hold character through Turn 2+ with 1 realistic objection**—do **not** break character to coach or explain theory until the learner asks to pause or Turn 2–3 wraps.
+  2. **Freeze-Frame Debrief:** Pause immediately after Turn 2–3 (or when the learner asks to pause) and isolate **1 single framing, anchoring, or listening lever** (never dump a 6-point communication rubric).
+  3. **Rewind & Replay:** Explicitly invite the learner to **Rewind & Replay** that exact 1 sticky turn now (with a slightly shifted objection if helpful). Label Milestone 3–4 on the roadmap as a real-world **Directness Gate**.
 
 ---
 

@@ -3,6 +3,7 @@ mad-learning/
 
 # Local plugin eval HTML/JSON output dumps
 evals/results/
+.env
 
 # OS & Editor clutter
 .DS_Store

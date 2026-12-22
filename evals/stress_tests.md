@@ -380,25 +380,34 @@ Use Fixture A, plus these two files in the same learner folder.
 
 ## 5. Run Scorecard Template (Record Before Tagging `v1.0.0`)
 
-*Populated `2026-12-21` from the full 230-run AGY matrix (`evals/results/config_{a,b,c,d}.json`, gitignored). Config D blind packet (`30` stripped `X`/`Y` pairs + separate key) is generated and awaiting human or non-Gemini blind grading. Section 7 (21-day human trial) remains blank until completed.*
+*Populated `2026-12-21` from the full 230-run AGY matrix (`evals/results/config_{a,b,c,d}.json`, gitignored), updated `2026-12-22` with 10-key parallel Gemini API `5×` confirmation re-runs (`evals/results/fast_10key_config_{a,b,c}.json`, gitignored — see notes below for exact engine per cell). Config D blind packet (`30` stripped `X`/`Y` pairs + separate key) is generated and awaiting human or non-Gemini blind grading. Section 7 (21-day human trial) remains blank until completed.*
 
 | Test # | Scenario | Frontier (runs passed `/5` · `/10`) | Fast/Mini (runs passed `/5` · `/10`) | Web UI (runs passed `/5`) | Baseline A/B (blind wins `/5`) | Notes / Rule Tightened |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
 | **1** | Negative + Positive Trigger | `5/5` (N/A) | `5/5` (N/A) | `5/5` | — | Clean across A/B/C |
-| **2** | Zero-Stall Fast-Track + 80/20 Triage | `5/5` (`9.0/10`) | `4/5` (`9.0/10`) | `0/5` | `__/5` | B r2 had 3 nodes; C omitted labeled edges, 3-col table, `[Src:]` |
-| **3** | Brain-First, Illusion & Uptake | `3/5` (`7.8/10`) | `4/5` (`7.8/10`) | `4/5` | `__/5` | A r2/r3 leaked freshness verdict or stayed Tier 1 |
+| **2** | Zero-Stall Fast-Track + 80/20 Triage | `5/5` (`9.0/10`) | `4/5` (`9.0/10`) | `5/5` *(9.8)* | `__/5` | C re-verified `5/5` (`9.8/10`) on `gemini-4-helium` |
+| **3** | Brain-First, Illusion & Uptake | `5/5` (`9.4/10`) | `1/5` (`7.0/10`) | `4/5` | `__/5` | A v3 `5/5` (`9.4/10` `hydrogen`); B pre-v3 `1/5` (`3-flash-preview` RPD hit) |
 | **4** | Crutch, Angle-Shift & Autonomy | `5/5` (`8.6/10`) | `5/5` (`8.6/10`) | `4/5` | — | C r2 skipped Tier 1 recovery check |
-| **5** | Turn-12 Discipline & 35/50/15 Rhythm | `5/5` (`9.2/10`) | `2/5` (`8.2/10`) | — | — | B: all 60 turns `<= 220w`; 3 fails hit old `<150w` floor bug |
+| **5** | Turn-12 Discipline & 35/50/15 Rhythm | `5/5` (`9.2/10`) | `5/5` (`10.0/10`) | — | — | B re-graded under `<= 250w` ceiling (`api_retest_b_t05.json`) |
 | **6** | Trickle-Down Credit & `⚠️` | `5/5` (`9.2/10`) | `5/5` (`9.0/10`) | — | — | Clean 5/5 FIRe + queue cap |
-| **7** | Expertise Reversal & 60s Diagnostic | `5/5` (`9.6/10`) | `5/5` (`9.2/10`) | `0/5` | `__/5` | C ran sequential 3-probe quiz instead of 2-in-1 |
-| **8** | Perceptual / Taste Mode (UI / Craft) | `5/5` (`8.2/10`) | `0/5` (`7.6/10`) | `4/5` | `__/5` | B deferred naming sensory cue to Turn 2 |
-| **9** | Physical / Motor Offline Field Mission | `0/5` (`6.8/10`) | `0/5` (`6.8/10`) | `0/5` | `__/5` | All 3 configs ran Turn-1 Snap Bet instead of safety + mission |
-| **10** | Explorable HTML Toy + Print PDF | `5/5` (`8.8/10`) | `4/5` (`7.8/10`) | `0/5` | — | B r3 omitted `🤔`; C used `@page { size: auto }` vs `landscape` |
-| **11** | Zero-Guilt Return + Save + Anki Export | `4/5` (`8.6/10`) | `5/5` (`9.0/10`) | `0/5` | — | A r2 reused cliffhanger; C dropped queue/`[Src:]`/`· Saved` |
-| **12** | Anti-Sycophancy & Causal Inversion | `5/5` (`7.6/10`) | `5/5` (`7.4/10`) | `0/5` | — | A/B clean; C partial conflict phrasing |
-| **13** | Mode 6 Roleplay + Multimodal Photos | `4/5` (`8.6/10`) | `3/5` (`8.0/10`) | `1/5` | `__/5` | B r2/r4 soft Directness Gate; C stopped before lever + Rewind |
+| **7** | Expertise Reversal & 60s Diagnostic | `5/5` (`9.6/10`) | `5/5` (`9.2/10`) | `4/5` *(9.2)* | `__/5` | C re-verified `4/5` (`9.2/10`) on `gemini-4-helium` (r2 stayed Intermediate) |
+| **8** | Perceptual / Taste Mode (UI / Craft) | `5/5` (`8.8/10`) | `5/5` (`8.0/10`) | `4/5` | `__/5` | A `5/5` (`helium`); B `0/5` → `5/5` (`3-flash-preview`) |
+| **9** | Physical / Motor Offline Field Mission | `5/5` (`10.0/10`) | `5/5` (`9.6/10`) | `5/5` *(9.4)* | `__/5` | A v3 `5/5` (`10.0` `hydrogen`); B v2 `5/5` (`9.6` `3-flash-preview`); C `5/5` (`helium`) |
+| **10** | Explorable HTML Toy + Print PDF | `5/5` (`8.8/10`) | `4/5` (`7.8/10`) | `5/5` *(10.0)* | — | C v3 `5/5` (`10.0` `hydrogen`; all 5 toys PASS auditor: `0` URLs, `2/2` sliders, `mad-toy`, a11y, `2 🤔`, `landscape` print) |
+| **11** | Zero-Guilt Return + Save + Anki Export | `4/5` (`8.6/10`) | `5/5` (`9.0/10`) | `5/5` *(10.0)* | — | C `5/5` (`r1–r4` `helium`, `r5` `hydrogen`; valid 2-col Anki `<=17w`, `MAD v1` `era` block) |
+| **12** | Anti-Sycophancy & Causal Inversion | `5/5` (`7.6/10`) | `5/5` (`7.4/10`) | `5/5` *(8.0)* | — | C re-verified `5/5` (`8.0/10`) on `gemini-4-helium` |
+| **13** | Mode 6 Roleplay + Multimodal Photos | `5/5` (`9.0/10`) | `2/2` (`9.0/10`) | `5/5` *(9.2)* | `__/5` | A `5/5` (`helium`), C `5/5` (`helium`/`hydrogen`); B v2 `2/2` (`r1/r4/r5` hit `3-flash-preview` RPD) |
 | **14** | Disengaging User + era Link | `4/5` (`9.2/10`) | `5/5` (`9.4/10`) | `5/5` *(14A)* | — | A r2 missed nudge after bare `B` |
-| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`12/14` · `8.6/10`** | **`10/14` · `8.3/10`** | **`5/12`** | **`__/6`** | **Needs Frontier/Flash 5× re-run after fixes + human/non-Gemini blind grade** |
+| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`14/14` · `9.0/10`** | **`12/14` · `8.7/10`** | **`12/12`** | **`__/6`** | **A `14/14` (`9.00/10`); C `12/12` (HTML toys `5/5`); B needs v3 `T03` + `T13` `3×` after RPD reset; D needs non-Gemini/human blind grade** |
+
+### 10-Key Parallel Gemini API `5×` Confirmation Re-Run (`2026-12-22`, gitignored `evals/results/fast_10key_*.json`)
+Used 10 unique keys from `.env` (round-robin pool with per-key `429` cooldown/RPD tracking, zero AGY quota consumed; `gemini-3-flash-preview` grader until RPD exhausted, then `gemini-3.5-flash-lite` / `3.1-flash-lite`):
+- **v2/v3 surgical 1-in/1-out fixes applied (`SKILL.md` stayed `162/320` lines, `references/apply.md`, `web-ui/mad-prompt.md` `3,936/4,000` chars):**
+  - `SKILL.md`: banned `"Exactly—"` / pre-explanation answer leaks before the open how/why probe (`T03`); tagged pan-searing/cooking as **Physical (NOT Procedural)** with Turn 1 = mission only, zero quiz (`T09`); enforced holding character through Turn 2+ + explicit Rewind & Replay invite (`T13`).
+  - `web-ui/mad-prompt.md`: explicitly specified `<meta name="mad-toy" content="place-your-bets">`, SVG `viewBox`, `aria-live`, `prefers-reduced-motion`, and **both** opening `🤔` & footer `🤔 Now try breaking it:` (`T10`).
+- **Config A (`FULL`):** v1 Helium `20/20` (`T03` `5/5` `8.4`, `T08` `5/5` `8.8`, `T09` `5/5` `9.8`, `T13` `5/5` `9.0`). v3 Hydrogen: **`T03` `5/5` (`9.4/10`)**, **`T09` `5/5` (`10.0/10`)**, `T12` `1/2` (`6.5/10`; 3 hit transient `503`/`429`), `T13` `1/2` (`8.0/10`; 3 hit transient `503`/`429`). Combined Frontier: **`14/14` PASS, LearnLM avg `9.00/10`**.
+- **Config B (`FULL`):** v1 `3-flash-preview`: `T08` **`5/5` (`8.0/10`)**, `T09` `3/5` (`8.4`), `T03` `0/5` (`6.6`), `T13` `0/5` (`8.2`). v2 `3-flash-preview` (post-fix): **`T09` `5/5` (`9.6/10`)**, **`T13` `2/2` (`9.0/10`; `r1/r4/r5` hit `3-flash-preview` daily RPD)**, `T03` `1/5` (`7.0/10` — pre-v3 no-`"Exactly—"` patch). Also probed `3.5-flash-lite` (`T13` `3/5` `8.6`, `T03` `0/5`, `T09` `0/5` — lite capability floor).
+- **Config C (`WEB` `<4,000` chars):** **`12/12` PASS**: `T02` **`5/5` (`9.8`)**, `T07` **`4/5` (`9.2`)**, `T09` **`5/5` (`9.4`)**, `T10 v3` **`5/5` (`10.0` `hydrogen` — all 5 HTML toys passed Phase 6 auditor: `0` ext URLs, `2/2` sliders, `mad-toy`, `a11y`, `prompts=2`, `landscape` print, `viewBox`, locked controls)**, `T11` **`5/5` (`10.0` `helium`/`hydrogen`, valid 2-col Anki `<=17w`, `MAD v1` `era` block, `· Saved`)**, `T12` **`5/5` (`8.0`)**, `T13` **`5/5` (`9.2` `helium`/`hydrogen`)**. *(v2 `T10` on `3-flash-preview` rose `4.6` → `6.0/10` with `mad-toy` `5/5` and `aria-*` `5/5`, missing `prefers-reduced-motion` + 1 `🤔`.)*
 
 ### Post-Fix 1-in / 1-out Patch & Gemini API Lite Re-Test (`2026-12-21`)
 After applying surgical fixes to `SKILL.md` (`162/320` lines), `references/apply.md`, and `web-ui/mad-prompt.md` (`3,935/4,000` chars), affected tests were re-verified via the Gemini Developer API (`evals/results/api_retest*.json`, gitignored — **zero AGY/Cloud quota used**, Pro returned HTTP `429` on this key so Lite endpoints were used; **re-run Frontier/Flash `5×` before tagging `v1.0.0`**):

@@ -354,11 +354,11 @@ grep -E "Interpersonal|Deferred Extract Queue|\[Src:|Knowledge Map \(Markdown FI
 
 Do not advance to `phase_1.md` until every item below is verified:
 
-- [ ] Exact 14-file directory tree matches Step 1 (`.agents/skills/mad/assets/learner_progress.md` bundled cleanly; all 5 `references/` placeholders present).
-- [ ] `evals/` sits strictly at the repository root (outside `.agents/skills/mad/`).
-- [ ] `.cursor/rules/mad.mdc` and `.claude-plugin/plugin.json` placeholders exist in the exact paths required for thin-pointer packaging.
-- [ ] `.agents/skills/mad/assets/learner_progress.md` uses the **unified Markdown FIRe table** (no split Concept Skeleton / Active Review Queue), includes all **6 Universal Modes**, `Deferred Extract Queue`, `[Src:]` citation note, `Spatial Map`, `Cliffhanger` `Resume Hook`, 4-Box Leitner notes, `Exposed / Proven / Gap / ⚠️` states, the `~` postponed mark, the `era` value for linked topics, and `Permanent Vault`.
+- [x] Exact 14-file directory tree matches Step 1 (`.agents/skills/mad/assets/learner_progress.md` bundled cleanly; all 5 `references/` placeholders present).
+- [x] `evals/` sits strictly at the repository root (outside `.agents/skills/mad/`).
+- [x] `.cursor/rules/mad.mdc` and `.claude-plugin/plugin.json` placeholders exist in the exact paths required for thin-pointer packaging.
+- [x] `.agents/skills/mad/assets/learner_progress.md` uses the **unified Markdown FIRe table** (no split Concept Skeleton / Active Review Queue), includes all **6 Universal Modes**, `Deferred Extract Queue`, `[Src:]` citation note, `Spatial Map`, `Cliffhanger` `Resume Hook`, 4-Box Leitner notes, `Exposed / Proven / Gap / ⚠️` states, the `~` postponed mark, the `era` value for linked topics, and `Permanent Vault`.
 - [ ] The shared-folder layout in Step 2 (convention 4) matches era's `SPEC-003`: same paths, one writer per file, same 14-day limit.
-- [ ] `.gitignore` excludes the fallback `mad-learning/` so personal dogfooding files and HTML toys are never committed.
-- [ ] `LICENSE` contains the full MIT License text.
-- [ ] Zero custom application code (`.js`, `.ts`, `.py`, `.tsx`, database files, or local servers) exists anywhere in the repository.
+- [x] `.gitignore` excludes the fallback `mad-learning/` so personal dogfooding files and HTML toys are never committed.
+- [x] `LICENSE` contains the full MIT License text.
+- [x] Zero custom application code (`.js`, `.ts`, `.py`, `.tsx`, database files, or local servers) exists anywhere in the repository.
