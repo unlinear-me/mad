@@ -53,6 +53,6 @@ Updated: `2026-12-29`
 - [ ] **Final Release Gate & `v1.0.0` tag:** Re-run Phase 7 Step 5 Release Gate until exit `0`, update `phase_7.md` release notes, commit, tag `v1.0.0`, push `main --tags`, publish GitHub Release with `mad.zip`.
 
 ## External / Post-`v1.0.0`
-- [x] **Implement `era` repo `SPEC-001`–`SPEC-006` (`2026-12-29`):** Implemented & verified on branch `feat/recall-specs-001-006` in `D:\vx1008\unlinear-me\era` (branched from `refactor/codebase-audit-cleanup`): `typecheck` `0` errors, `eslint` `0` errors, `prettier` clean, `check:cycles` clean (`312` files), `check:docs` clean, `check:secrets` clean, `45/45` test files (`532/532` tests, branches `60.52%` / functions `69.91%`), `npm run build` clean, and **`82/82` hidden Playwright E2E tests passed**. Awaiting human merge to `main` + Step 1B linked week.
-- [ ] Run Phase 7 Step 1B ("one linked week") once `era` `feat/recall-specs-001-006` is merged.
+- [x] **Implement & merge `era` repo `SPEC-001`–`SPEC-006` (`2026-12-29`):** Merged via [unlinear-me/era#37](https://github.com/unlinear-me/era/pull/37) (`d65285f` on `main`, **9/9 CI + CodeQL checks green**: Lint/format/types, Secret scan & audit, Tests on Windows/Ubuntu/macOS, E2E on Windows/Ubuntu, CodeQL).
+- [ ] Run Phase 7 Step 1B ("one linked week") against `era` `main`.
 - [ ] Stage 4 delayed-quiz comparison (>= 164 ideas across ~11–20 learners, `era` `SPEC-004`) before publishing any speed/retention claim.
