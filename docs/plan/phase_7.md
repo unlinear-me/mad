@@ -362,7 +362,7 @@ To protect **Master Anything Deeply** from feature creep and prompt bloat after 
 - [ ] Achieved all 6 quantitative dogfooding thresholds (at least 16 of 18 planned sessions started, 100% clean records, $\ge 85\%$ Day-20/21 cold recall, zero skipped `/mad save` sessions, zero context-rot drift).
 - [ ] Ran the Step 1A comparison with plain AI and recorded both scores in `evals/stress_tests.md`, Section 7.
 - [ ] Completed the **Surgical Prompt-Pruning Pass** (1-In, 1-Out) and confirmed **14/14 Binary PASS** (Frontier & Fast/Mini) + **6/6 Baseline A/B Uplift** still hold in `evals/stress_tests.md`.
-- [ ] Verified all repository references and install commands use `unlinear-me/mad` (`npx skills add unlinear-me/mad`) with zero unresolved placeholders, and verified zero personal `mad-learning/` files are tracked in git.
-- [ ] Passed the **Cold-Install & 1-Level-Depth Discovery Smoke Test** (`npx skills add` + symlink verification) and confirmed zero truncation in Web UI paste checks.
+- [x] Verified all repository references and install commands use `unlinear-me/mad` (`npx skills add unlinear-me/mad`) with zero unresolved placeholders, and verified zero personal `mad-learning/` files are tracked in git.
+- [x] Passed the **Cold-Install & 1-Level-Depth Discovery Smoke Test** (`npx skills add` + symlink verification) and confirmed zero truncation in Web UI paste checks.
 - [ ] Automated Step 5 Release Gate script exited `0`, with the scorecard and trial results filled in (**ALL RELEASE GATES PASSED — READY FOR v1.0.0!**).
 - [ ] Committed, tagged **`v1.0.0`**, and published GitHub Release notes.

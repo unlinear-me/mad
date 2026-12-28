@@ -499,5 +499,5 @@ Do not release `v1.0.0` until every item below is verified (the 21-day trial sta
 - [x] Both **Fixture A** and **Fixture B** match the exact `assets/learner_progress.md` schema (`Deferred Extract Queue`, `[Src:]`, `Uses`, 4-Box FIRe table) with verifiable dates, and **Fixture C** matches `references/learning-log.md`.
 - [x] **LearnLM's 5-Principle Scoring Rubric** (`0–10`), **Baseline A/B Uplift Protocol** (6 designated tests), the **14-row Scorecard Template**, and the **21-Day Trial Results** table are present. The Phase 7 release gate fails while either table has a blank.
 - [ ] **Config A (Frontier Model)** and **Config B (Fast/Mini Model)** have been executed and logged—hitting **14/14 Binary PASS** (with $\ge 9.0/10$ Frontier and $\ge 8.0/10$ Fast/Mini LearnLM averages) and **6/6 Baseline A/B Uplift** over the vanilla model in blind grading, with 5 runs per test recorded.
-- [ ] **Config C (Web UI Prompt)** passes all 12 applicable scenarios cleanly with zero truncation.
+- [x] **Config C (Web UI Prompt)** passes all 12 applicable scenarios cleanly with zero truncation.
 - [x] Automated HTML toy auditor confirms **0 external URLs**, **$\le 2$ sliders**, **$\ge 2$ `🤔` prompts**, accessibility hooks, and **`@media print`** support on the Test 10 artifact.
