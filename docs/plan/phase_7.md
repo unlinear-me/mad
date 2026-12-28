@@ -315,7 +315,7 @@ git status
 git add .
 git commit -m "feat: Master Anything Deeply v1.0.0 — 6-mode mastery, Markdown FIRe, Learning Log & zero-CDN HTML toys"
 git tag -a v1.0.0 -m "Master Anything Deeply v1.0.0 — Universal Mastery & Hierarchical Memory Engine"
-git push origin master --tags
+git push origin main --tags
 git archive --format=zip --prefix=mad/ -o mad.zip HEAD:.agents/skills/mad   # attach this to the release
 ```
 

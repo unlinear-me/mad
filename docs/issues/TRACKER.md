@@ -17,7 +17,7 @@ Updated: `2026-12-29`
   - **Lite endpoints (`3.5/3.1-flash-lite`):** `FULL T13`: `3/5` → **`5/5` (`9.4/10`)**; `WEB T09`: `0/5` → **`3/3` (`10.0/10`)**; `WEB T11`: `0/5` → **`2/3` (`9.3/10`)**; `WEB T12`: `0/5` → **`2/3` (`9.0/10`)**; `WEB T07`: `0/5` → `1/3` (`6.3/10`); `WEB T02`: `0/5` → `0/3` (`6.0/10`); `WEB T10`: `0/3` (lite truncated HTML).
   - Pro returned HTTP `429` on both keys; `gemini-3.5/3.7/3.8-flash` returned `503`/timeout. Full details in `evals/stress_tests.md` Section 5.
 - **Local non-Gemini tool check (`2026-12-21`):** `claude` CLI (`2.1.341`) is installed and authenticated, but hit its weekly limit (`resets Dec 25, 8:30am Asia/Kolkata`); `codex`/`ollama`/`llm`/`opencode` absent; no non-Gemini API env vars set.
-- **GitHub repo created & pushed:** [`unlinear-me/mad`](https://github.com/unlinear-me/mad) (`public`, `origin/master` synced).
+- **GitHub repo created & pushed:** [`unlinear-me/mad`](https://github.com/unlinear-me/mad) (`public`, `origin/main` synced).
 - **Cold-install smoke test, `mad.zip` & Snyk audit (`2026-12-22`, commit `ed04698`):** Rebuilt `evals/results/mad.zip` (`39,266` bytes, verified 1-level `mad/`, 10 entries) and verified `npx -y skills add unlinear-me/mad -y` in clean `%TEMP%` (**7 canonical skill files installed**, `0` `evals/` leaked) + 1-level junction/symlink check (`SKILL.md` discovered, `7` files). Checked `skills.sh/unlinear-me/mad/mad/security/snyk`: Gen `Pass`, Socket `Pass` (`0 alerts`), Snyk `Warn / MEDIUM` (`1` issue `W013`, benign score `0.10` — flags optional consented reminder creation + `.git/info/exclude` fallback).
 - **Config D blind packet integrity (`2026-12-22`):** `30/30` stripped `X`/`Y` pairs present in `evals/results/config_d_blind_packet/`, **`0` skill/`📍` leaks**, `config_d_blind_key.json` intact (awaiting human or non-Gemini blind grading).
 - **App-facts recheck (`2026-12-22`):** Confirmed via web search — Claude Skills (all plans w/ Code Execution, `.zip` upload), Gemini Skills (replaced Gems; `Customize → Skills → Upload` accepts `SKILL.md`, zip, or folder), ChatGPT Projects (`8,000`-char instructions; paid global custom instructions `5,000` chars; `web-ui/mad-prompt.md` at `3,936` chars fits both).
@@ -50,7 +50,7 @@ Updated: `2026-12-29`
 - [ ] **Post-v6 Config D blind grading (optional/non-Gemini):** Fresh `30/30` post-v6 pairs built on `gemini-4-hydrogen` in `evals/results/config_d_v6_blind_packet/` (`leaks=0`, key in `config_d_v6_blind_key.json`). Blocked on non-Gemini grader quota: `opencode` free models hit `Free usage limit reached` after the earlier 60-job batch (`2026-12-29`), `open-gateway` is `ECONNREFUSED`, and `claude` CLI needs `/login` (or human grading).
 - [ ] **21-day cross-domain dogfooding** + Step 1A plain-AI comparison (fill `evals/stress_tests.md` Section 7).
 - [ ] **Post-trial 1-in / 1-out pruning pass** + re-run affected evals.
-- [ ] **Final Release Gate & `v1.0.0` tag:** Re-run Phase 7 Step 5 Release Gate until exit `0`, update `phase_7.md` release notes, commit, tag `v1.0.0`, push `master --tags`, publish GitHub Release with `mad.zip`.
+- [ ] **Final Release Gate & `v1.0.0` tag:** Re-run Phase 7 Step 5 Release Gate until exit `0`, update `phase_7.md` release notes, commit, tag `v1.0.0`, push `main --tags`, publish GitHub Release with `mad.zip`.
 
 ## External / Post-`v1.0.0`
 - [ ] Implement & ship `era` repo `SPEC-001`–`SPEC-006` and run Phase 7 Step 1B ("one linked week").
