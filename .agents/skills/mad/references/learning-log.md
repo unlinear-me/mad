@@ -18,7 +18,7 @@ Every line has `v` (always 1), `type`, `at`, and `concept` (the row ID; `next` a
 | `implied` | — | A prerequisite was used inside a harder concept that passed. Never for a concept that is `Gap` or `⚠️`: era can't see those flags, so this is your check |
 | `taught` | — | You rebuilt a concept that had been missed |
 | `regrade` | `review` (the era answer's `id`), `result`, `reason` | The learner's own mark in era is clearly wrong |
-| `next` | `title`, `minutes`; no `concept` | At `/mad save`: the next lesson, from the `Resume Hook`. The newest one replaces the rest |
+| `next` | `title`, `minutes` (5–60); no `concept` | At `/mad save`: the next lesson, from the `Resume Hook`. The newest one replaces the rest |
 | `mission` | `title`, `task`, `ask` (the debrief question); no `concept` | You and the learner agreed on a real-world test (`apply.md`) |
 
 ```json

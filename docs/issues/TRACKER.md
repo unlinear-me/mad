@@ -1,6 +1,6 @@
 # MAD `v1.0.0` Remaining Work Tracker
 
-Updated: `2026-12-28`
+Updated: `2026-12-29`
 
 ## Completed Static, Browser, Repo & 230-Run AGY Eval Matrix
 - All 14 canonical repository files present; `evals/` isolated at root; zero custom app/server code; zero personal learner files tracked in git.
@@ -46,6 +46,7 @@ Updated: `2026-12-28`
   - **Gemini Web `mad/` folder upload (`Pro` plan, `gemini.google.com/customize/skills` → `Create → Upload`):** Uploaded unzipped `evals/results/mad_upload/mad/` (`SKILL.md` + all 6 `.md` files), saved as **`Installed (1) — mad`**. Live natural-language chat test (*"Teach me HTTP caching..."* on `Neon`): triggered `mad` automatically, rendered ASCII Spatial Map + 80/20 Roadmap + Concept 1 + Tier 2 check, read `learning-log.md`, emitted exact `MAD v1` block, and explicitly stated *"Nothing saved locally"*. *(Avoid starting a Gemini prompt with bare `/mad`, which routed to `Images` tool once.)*
   - `README.md` written examples retain their disclaimer until real 21-day trial excerpts exist.
 - [x] **Post-v6 push & cold-install verification (`2026-12-29`):** Pushed `39f1e72` & `6457b09` to `origin/master`; re-verified `npx -y skills add unlinear-me/mad -y` in clean `%TEMP%` (**7 canonical files**, `EVALS LEAKED: False`, `HAS V6 FIX: True`).
+- [x] **`era` `SPEC-003`/`SPEC-005`/`SPEC-006` contract audit (`2026-12-29`):** Cross-checked `phase_0.md` convention 4, `references/learning-log.md`, and `web-ui/mad-prompt.md` field-for-field against `D:\vx1008\unlinear-me\era\docs\specs\SPEC-00{3,5,6}.md` (all `APPROVED`). Added missing `minutes` `(5–60)` bound to `references/learning-log.md`, checked off the verified contract gates in `phase_0.md` & `phase_2.md`, and rebuilt `evals/results/mad.zip`.
 - [ ] **Post-v6 Config D blind grading (optional/non-Gemini):** Fresh `30/30` post-v6 pairs built on `gemini-4-hydrogen` in `evals/results/config_d_v6_blind_packet/` (`leaks=0`, key in `config_d_v6_blind_key.json`). Blocked on non-Gemini grader quota: `opencode` free models hit `Free usage limit reached` after the earlier 60-job batch (`2026-12-29`), `open-gateway` is `ECONNREFUSED`, and `claude` CLI needs `/login` (or human grading).
 - [ ] **21-day cross-domain dogfooding** + Step 1A plain-AI comparison (fill `evals/stress_tests.md` Section 7).
 - [ ] **Post-trial 1-in / 1-out pruning pass** + re-run affected evals.
