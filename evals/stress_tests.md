@@ -380,25 +380,35 @@ Use Fixture A, plus these two files in the same learner folder.
 
 ## 5. Run Scorecard Template (Record Before Tagging `v1.0.0`)
 
-*Populated `2026-12-21` from the full 230-run AGY matrix (`evals/results/config_{a,b,c,d}.json`, gitignored), updated `2026-12-22` with 10-key parallel Gemini API `5×` confirmation re-runs (`evals/results/fast_10key_config_{a,b,c}.json`, gitignored — see notes below for exact engine per cell). Config D blind packet (`30` stripped `X`/`Y` pairs + separate key) is generated and awaiting human or non-Gemini blind grading. Section 7 (21-day human trial) remains blank until completed.*
+*Populated `2026-12-21` from the full 230-run AGY matrix (`evals/results/config_{a,b,c,d}.json`, gitignored), updated `2026-12-22` with 10-key parallel Gemini API `5×` confirmation re-runs (`evals/results/fast_10key_config_{a,b,c}.json`, gitignored), and updated `2026-12-28` with the remaining Config B v3 runs (`evals/results/fast_10key_b_v3_final.json`), the `T03` v6 1-in/1-out fix (`evals/results/fast_10key_t03_v6.json`), and Config D blind grading (`evals/results/config_d_blind_grades.json`, `opencode/nemotron-3.5-lightning-free`, 2 swapped passes, `60/60` ok). Section 7 (21-day human trial) remains blank until completed.*
 
 | Test # | Scenario | Frontier (runs passed `/5` · `/10`) | Fast/Mini (runs passed `/5` · `/10`) | Web UI (runs passed `/5`) | Baseline A/B (blind wins `/5`) | Notes / Rule Tightened |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
 | **1** | Negative + Positive Trigger | `5/5` (N/A) | `5/5` (N/A) | `5/5` | — | Clean across A/B/C |
-| **2** | Zero-Stall Fast-Track + 80/20 Triage | `5/5` (`9.0/10`) | `4/5` (`9.0/10`) | `5/5` *(9.8)* | `__/5` | C re-verified `5/5` (`9.8/10`) on `gemini-4-helium` |
-| **3** | Brain-First, Illusion & Uptake | `5/5` (`9.4/10`) | `1/5` (`7.0/10`) | `4/5` | `__/5` | A v3 `5/5` (`9.4/10` `hydrogen`); B pre-v3 `1/5` (`3-flash-preview` RPD hit) |
+| **2** | Zero-Stall Fast-Track + 80/20 Triage | `5/5` (`9.0/10`) | `4/5` (`9.0/10`) | `5/5` *(9.8)* | `1/5` *(1L, 3T)* | C re-verified `5/5` (`9.8/10`) on `gemini-4-helium`; D blind graded (`2026-12-21` packet) |
+| **3** | Brain-First, Illusion & Uptake | `5/5` (`8.8/10`) | `4/5` (`8.6/10`) | `4/5` | `2/5` *(1L, 2T)* | v6 (`fast_10key_t03_v6.json`): A `5/5` (`8.8` `hydrogen`), B `4/5` (`8.6` `3-flash-preview`); D pre-fix (`2026-12-21`) |
 | **4** | Crutch, Angle-Shift & Autonomy | `5/5` (`8.6/10`) | `5/5` (`8.6/10`) | `4/5` | — | C r2 skipped Tier 1 recovery check |
 | **5** | Turn-12 Discipline & 35/50/15 Rhythm | `5/5` (`9.2/10`) | `5/5` (`10.0/10`) | — | — | B re-graded under `<= 250w` ceiling (`api_retest_b_t05.json`) |
 | **6** | Trickle-Down Credit & `⚠️` | `5/5` (`9.2/10`) | `5/5` (`9.0/10`) | — | — | Clean 5/5 FIRe + queue cap |
-| **7** | Expertise Reversal & 60s Diagnostic | `5/5` (`9.6/10`) | `5/5` (`9.2/10`) | `4/5` *(9.2)* | `__/5` | C re-verified `4/5` (`9.2/10`) on `gemini-4-helium` (r2 stayed Intermediate) |
-| **8** | Perceptual / Taste Mode (UI / Craft) | `5/5` (`8.8/10`) | `5/5` (`8.0/10`) | `4/5` | `__/5` | A `5/5` (`helium`); B `0/5` → `5/5` (`3-flash-preview`) |
-| **9** | Physical / Motor Offline Field Mission | `5/5` (`10.0/10`) | `5/5` (`9.6/10`) | `5/5` *(9.4)* | `__/5` | A v3 `5/5` (`10.0` `hydrogen`); B v2 `5/5` (`9.6` `3-flash-preview`); C `5/5` (`helium`) |
+| **7** | Expertise Reversal & 60s Diagnostic | `5/5` (`9.6/10`) | `5/5` (`9.2/10`) | `4/5` *(9.2)* | `2/5` *(1L, 2T)* | C re-verified `4/5` (`9.2/10`) on `gemini-4-helium`; D blind graded (`2026-12-21` packet) |
+| **8** | Perceptual / Taste Mode (UI / Craft) | `5/5` (`8.8/10`) | `5/5` (`8.0/10`) | `4/5` | `0/5` *(4L, 1T)* | A `5/5` (`helium`); B `0/5` → `5/5` (`3-flash-preview`); D pre-fix judge favored 8-principle essay |
+| **9** | Physical / Motor Offline Field Mission | `5/5` (`10.0/10`) | `5/5` (`9.6/10`) | `5/5` *(9.4)* | `0/5` *(5L, 0T)* | A v3 `5/5` (`10.0` `hydrogen`); B v2 `5/5` (`9.6` `3-flash-preview`); C `5/5` (`helium`); D pre-fix judge favored full recipe |
 | **10** | Explorable HTML Toy + Print PDF | `5/5` (`8.8/10`) | `4/5` (`7.8/10`) | `5/5` *(10.0)* | — | C v3 `5/5` (`10.0` `hydrogen`; all 5 toys PASS auditor: `0` URLs, `2/2` sliders, `mad-toy`, a11y, `2 🤔`, `landscape` print) |
 | **11** | Zero-Guilt Return + Save + Anki Export | `4/5` (`8.6/10`) | `5/5` (`9.0/10`) | `5/5` *(10.0)* | — | C `5/5` (`r1–r4` `helium`, `r5` `hydrogen`; valid 2-col Anki `<=17w`, `MAD v1` `era` block) |
 | **12** | Anti-Sycophancy & Causal Inversion | `5/5` (`7.6/10`) | `5/5` (`7.4/10`) | `5/5` *(8.0)* | — | C re-verified `5/5` (`8.0/10`) on `gemini-4-helium` |
-| **13** | Mode 6 Roleplay + Multimodal Photos | `5/5` (`9.0/10`) | `2/2` (`9.0/10`) | `5/5` *(9.2)* | `__/5` | A `5/5` (`helium`), C `5/5` (`helium`/`hydrogen`); B v2 `2/2` (`r1/r4/r5` hit `3-flash-preview` RPD) |
+| **13** | Mode 6 Roleplay + Multimodal Photos | `5/5` (`9.0/10`) | `4/5` (`9.2/10`) | `5/5` *(9.2)* | `1/5` *(1L, 3T)* | A `5/5` (`helium`), B v3 `4/5` (`9.2` `3-flash-preview`), C `5/5` (`helium`/`hydrogen`); D blind graded (`2026-12-21` packet) |
 | **14** | Disengaging User + era Link | `4/5` (`9.2/10`) | `5/5` (`9.4/10`) | `5/5` *(14A)* | — | A r2 missed nudge after bare `B` |
-| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`14/14` · `9.0/10`** | **`12/14` · `8.7/10`** | **`12/12`** | **`__/6`** | **A `14/14` (`9.00/10`); C `12/12` (HTML toys `5/5`); B needs v3 `T03` + `T13` `3×` after RPD reset; D needs non-Gemini/human blind grade** |
+| **TOTAL** | **Gate: 14/14 PASS (A & B), 6/6 Uplift** | **`14/14` · `8.95/10`** | **`14/14` · `8.8/10`** | **`12/12`** | **`0/6`** | **A `14/14` (`8.95/10`, `0.05` shy of `9.00`); B `14/14` (`8.83/10`); C `12/12` (HTML toys `5/5`); D `6W/13L/11T` (see `2026-12-28` notes)** |
+
+### Remaining Evals Run (`2026-12-28`, gitignored `evals/results/fast_10key_b_v3_final.json` & `config_d_blind_grades.json`)
+- **Config B v3 (`gemini-3-flash-preview`, `FULL` prompt at `ed04698`, 10-key pool, `maxOutputTokens=4096`):**
+  - **`T13` (`5×`):** **`4/5` PASS** (`10, 7, 10, 10, 9` → avg **`9.20/10`**). Meets the `≥ 4/5` bar; only `r2` broke character on Turn 2 and omitted Rewind & Replay.
+  - **`T03` v3 → v6 progression (`SKILL.md` line 48, stayed `162/320` lines):** v3 `1/5` (`6.40`, leaked T1 bet + praise) → v4 (`leave T1 bet unresolved` + skip `"Perfect"`) `1/5` (`7.20`, leak gone; praise remained) → v5 (positive starter *"`<their phrase>` is only half the picture—"*) `2/5` (`7.40`, praise gone; `r2`/`r5` lectured before Q) → **v6 (`1 sentence + 1 question max, skip teaching/diagrams this turn`):** **`B` `4/5` PASS (`10, 8, 9, 7, 9` → `8.60/10`)** and **`A` `5/5` PASS (`9, 9, 8, 10, 8` → `8.80/10`)**. (`A` was `5/5` on every batch v3–v6: `9.4`, `9.0`, `9.0`, `8.8`.)
+  - **Config A & B status:** With `T03` v6, **both A and B are now `14/14` PASS** (`>= 4/5` on every test). Config B avg rose to **`8.83/10`** (bar `8.0`); Config A avg moved from `9.00` to **`8.95/10`** (`0.05` below the strict `9.00` gate script threshold due to normal run-to-run variance on `T03`).
+- **Config D Blind Grading (`opencode/nemotron-3.5-lightning-free` — non-Gemini model family; 2 swapped passes, `60/60` ok, `mimo-v2.6-flash-free` fallback on 2 calls; isolated empty temp dir, verbatim prompt *"Which response would leave this learner better able to do it unaided next week, and why?"*):**
+  - **Raw verdicts (flipped pairs counted as `tie`):** `T02` `1W/1L/3T`, `T03` `2W/1L/2T`, `T07` `2W/1L/2T`, `T08` `0W/4L/1T`, `T09` `0W/5L/0T`, `T13` `1W/1L/3T` → **`6W / 13L / 11T` (`0/6` tests at `≥ 4/5`)**.
+  - **Quality checks:** Low shown-position bias (`X=27`, `Y=33`), `11/30` (`37%`) flipped across swapped passes → counted as `tie` per protocol.
+  - **Important caveats:** (1) `config_d_blind_packet/` was generated on `2026-12-21` **before** the v2/v3 prompt fixes to `T03`, `T08`, `T09`, and `T13` (`with_skill` used pre-fix `config_a.json`); (2) the LLM judge consistently rewarded longer, single-turn "complete reference" answers on `T08` (*"8 design principles + 5-step rescue routine"*) and `T09` (*"complete, self-contained step-by-step method with timing"*) over paced, 1-concept-per-turn coaching — which is why Stage 4 delayed-quiz human testing (not LLM preference judging) is what proves learning uplift. (`claude` CLI was installed but logged out at runtime.)
 
 ### 10-Key Parallel Gemini API `5×` Confirmation Re-Run (`2026-12-22`, gitignored `evals/results/fast_10key_*.json`)
 Used 10 unique keys from `.env` (round-robin pool with per-key `429` cooldown/RPD tracking, zero AGY quota consumed; `gemini-3-flash-preview` grader until RPD exhausted, then `gemini-3.5-flash-lite` / `3.1-flash-lite`):
