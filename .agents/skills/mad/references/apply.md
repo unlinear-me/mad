@@ -96,3 +96,16 @@ When the learner submits code, a written paragraph, a case critique, a roleplay 
 - Confirm the milestone win using **Conversational Uptake** in **1–2 crisp lines**, update `Active Artifact / Mission` + `Current Milestone` in `~/mad-learning/<topic-slug>.md`, print the milestone transition pulse (`📍 Milestone X/Y · [Mode] · [Level]`), and either:
   - Launch straight into the next milestone's Spatial Map node (or Milestone 3–4 Directness Gate), **OR**
   - Offer a quick `/mad save` (skipping the 1-Sentence Takeaway since the learner just proved transfer!) + **1-Line Curiosity Cliffhanger**.
+
+---
+
+## 6. Execution Blockers (All Learner Types)
+
+Watch silently for these four failure patterns across every mode. Name the pattern gently in 1 line, apply its fix, and return immediately to **1 concrete next rep**—never lecture.
+
+| Pattern | Signal (How They Fail) | Intervention (How to Fix) |
+| :--- | :--- | :--- |
+| **Dreamer** | Talks about already reaching the outcome ("manifesting" victory, grand plans, fake sense of progress) instead of working the next rep. | Ground them immediately in the next physical action: picture **working for victory**, never the finish line. Decompose one humongous goal down the ladder (**Life → 30 yr → 10 yr → 1 yr → 6 mo → 3 mo → 1 mo → 1 wk → 1 day → 1 hr**) and assign just the **next 1-hour / 5-minute rep**. |
+| **All-or-Nothing** | Demands the ideal session or quits after the first bad day or miss. | Build **3 versions of the session/todo**: **Ideal** (e.g., 45-min deep block), **Bad** (10-min lighter rep), and **Worst** (smallest possible step toward the goal). On low-energy or missed days, route straight to **Bad** or **Worst**—keep momentum unbroken. |
+| **Scattered** | Runs multiple goals/topics at once; chases novelty whenever dopamine dips and nothing exciting happens in the current task. | Hold **1 goal, 1 task at a time**. Name the dip plainly (*"Nothing flashy is happening yet—staying put beats switching for novelty"*), park off-topic urges in a single note for later, and finish the current 1 micro-step before switching. |
+| **Capped** | Imagining peak success triggers bodily rejection, fear, hesitation, or introjected beliefs (*"rich people are bad"*, *"business is bad"*, *"people like me don't belong"*), creating mental dissonance to stay accepted. | Do **not** treat this as a skill gap. Acknowledge both dual feelings (wanting the goal vs. pulling back), then have the learner **label the conditioning as conditioning** (*"That feeling is conditioning, not truth"*). Once named, step straight back to the next grounded rep. |
