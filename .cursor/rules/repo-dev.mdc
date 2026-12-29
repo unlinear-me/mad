@@ -1,0 +1,22 @@
+---
+description: Repository maintenance guardrails for developing unlinear-me/mad (NOT for using the mad tutoring skill). Apply when editing docs, specs, scripts, evals, adapters, or .agents/skills/mad/.
+globs:
+  - "AGENTS.md"
+  - "CLAUDE.md"
+  - ".agents/**"
+  - ".ai/**"
+  - "docs/**"
+  - "evals/**"
+  - "scripts/**"
+  - "web-ui/**"
+  - ".claude-plugin/**"
+  - ".github/**"
+alwaysApply: false
+---
+
+Follow `AGENTS.md` strictly when maintaining this repository.
+
+- Keep `.agents/skills/mad/SKILL.md` <= 320 lines (YAML description <= 200 chars), `web-ui/mad-prompt.md` < 4,000 chars (LF & CRLF), and `.cursor/rules/mad.mdc` <= 15 lines (do not duplicate prompts in `.cursor/rules/mad.mdc`).
+- Never add `.py`, `.js`, `.ts`, `.tsx`, `.jsx`, `.sqlite`, or `.db` files; keep repo-dev files outside `.agents/skills/mad/`.
+- Load scoped context from `docs/INDEX.md` and `docs/context/` instead of reading all of `docs/plan/`.
+- Run `bash scripts/verify.sh --ci` (or `.\scripts\verify.ps1 -Mode ci`) after edits and never bypass human approval gates in `.ai/SECURITY.md`.

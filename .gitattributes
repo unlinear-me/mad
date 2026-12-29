@@ -1,0 +1,14 @@
+# Enforce LF line endings so character-budget checks (e.g. web-ui/mad-prompt.md < 4,000 chars)
+# behave identically across Windows, macOS, and Linux.
+* text=auto
+*.md text eol=lf
+*.mdc text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ps1 text eol=crlf
+*.zip binary
+*.png binary
+*.pdf binary

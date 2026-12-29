@@ -1,9 +1,19 @@
 # Fallback learner state, generated HTML toys & dogfood logs (normally in ~/mad-learning/)
 mad-learning/
+eval-learning/
 
-# Local plugin eval HTML/JSON output dumps
+# Local plugin eval HTML/JSON output dumps & release archives
 evals/results/
+*.zip
+
+# Secrets, environment files & private keys
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
 
 # OS & Editor clutter
 .DS_Store

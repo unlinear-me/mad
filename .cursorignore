@@ -1,0 +1,18 @@
+# Block secrets, environment files & private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Block local personal learner state & eval scratch dirs
+mad-learning/
+eval-learning/
+
+# Block blind-grading answer keys, raw screenshots & packaged zips
+evals/results/*_blind_key.json
+evals/results/web_ui_smoke/
+evals/results/mad.zip
+evals/results/mad_upload/

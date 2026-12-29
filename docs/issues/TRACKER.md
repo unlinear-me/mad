@@ -1,58 +1,18 @@
-# MAD `v1.0.0` Remaining Work Tracker
+# MAD `v1.0.0` Open Tracker
 
-Updated: `2026-12-29`
+Updated: `2026-12-29` · Completed eval details live in [`evals/stress_tests.md`](../../evals/stress_tests.md) and git history.
 
-## Completed Static, Browser, Repo & 230-Run AGY Eval Matrix
-- All 14 canonical repository files present; `evals/` isolated at root; zero custom app/server code; zero personal learner files tracked in git.
-- `SKILL.md`: 162/320 lines, 196-char YAML description (synced with `.cursor/rules/mad.mdc`), `license: MIT`, `version: "1.0.0"`.
-- `web-ui/mad-prompt.md`: 3,936 / 4,000 chars (tightened for `T02`, `T07`, `T09`, `T10` full toy auditor specs + landscape print, `T11`, `T12`, `T13`).
-- **Surgical 1-in / 1-out fixes applied (`2026-12-21`):**
-  - `SKILL.md` (`162/320` lines): Mode 3 names 1 concrete cue first (`T08`); Mode 4 dispatches Turn-1 safe mission + sensory self-check + law-vs-style note (`T09`, zero Snap Bet contradiction in Phase 2); Mode 6 notes explicit M3–4 Directness Gate (`T13`); Anti-Sycophancy + Example A use 1 single-part open how/why probe without `"Spot on!"` or leaking verdict (`T03`).
-  - `references/apply.md`: Matched Mode 3/4/6 guidance.
-  - `web-ui/mad-prompt.md` (`3,935/4,000` chars): Tightened Rule 1, Mode 3/4/6, `T02` (labeled edges, 3-col table, `[Src: Ch X]`), `T07` (2-in-1 turn), `T10` (`@page{size:landscape}`), `T11` (preserve queue/`[Src:]`/`· Saved`/fresh cliffhanger), and `T12` (counter-example conflict).
-- **Gemini API Re-Test (`2026-12-21`, zero AGY/Cloud quota; saved in gitignored `evals/results/api_*.json`):**
-  - `B-T05` re-grade (`<= 250w` ceiling): `2/5` → **`5/5` (`10.0/10`)**.
-  - **`gemini-3-flash-preview` (3rd key, v3 patch, 20-RPD cap):** `FULL T09`: `0/5` → **`5/5` manual audit** (`2/5` auto; lite grader mis-flagged required 4-step roadmap); `FULL T08`: `0/5` → **`4/4` non-empty manual audit** (`3/5` auto; `r1` empty API reply); `FULL T03`: `0/3` → **`3/5` (`8.0/10`)** (`r2/r3/r5` `10/10`). Hit daily HTTP `429` right at `T13 r1`.
-  - **`gemini-3.6-flash` (2nd key, v2 patch):** `FULL T09` `0/5` → **`2/3` (`9.0/10`)**; `FULL T08` `0/5` → **`2/3` (`9.0/10`) auto / `3/3` manual audit** (`r3` lite-grader falsely flagged the 4-step 80/20 roadmap); `FULL T03` stayed `0/3` (`"Spot on"` + bare A/B or compound Q) before hitting HTTP `429` ahead of `T13` / `WEB`.
-  - **Lite endpoints (`3.5/3.1-flash-lite`):** `FULL T13`: `3/5` → **`5/5` (`9.4/10`)**; `WEB T09`: `0/5` → **`3/3` (`10.0/10`)**; `WEB T11`: `0/5` → **`2/3` (`9.3/10`)**; `WEB T12`: `0/5` → **`2/3` (`9.0/10`)**; `WEB T07`: `0/5` → `1/3` (`6.3/10`); `WEB T02`: `0/5` → `0/3` (`6.0/10`); `WEB T10`: `0/3` (lite truncated HTML).
-  - Pro returned HTTP `429` on both keys; `gemini-3.5/3.7/3.8-flash` returned `503`/timeout. Full details in `evals/stress_tests.md` Section 5.
-- **Local non-Gemini tool check (`2026-12-21`):** `claude` CLI (`2.1.341`) is installed and authenticated, but hit its weekly limit (`resets Dec 25, 8:30am Asia/Kolkata`); `codex`/`ollama`/`llm`/`opencode` absent; no non-Gemini API env vars set.
-- **GitHub repo created & pushed:** [`unlinear-me/mad`](https://github.com/unlinear-me/mad) (`public`, `origin/main` synced).
-- **Cold-install smoke test, `mad.zip` & Snyk audit (`2026-12-22`, commit `ed04698`):** Rebuilt `evals/results/mad.zip` (`39,266` bytes, verified 1-level `mad/`, 10 entries) and verified `npx -y skills add unlinear-me/mad -y` in clean `%TEMP%` (**7 canonical skill files installed**, `0` `evals/` leaked) + 1-level junction/symlink check (`SKILL.md` discovered, `7` files). Checked `skills.sh/unlinear-me/mad/mad/security/snyk`: Gen `Pass`, Socket `Pass` (`0 alerts`), Snyk `Warn / MEDIUM` (`1` issue `W013`, benign score `0.10` — flags optional consented reminder creation + `.git/info/exclude` fallback).
-- **Config D blind packet integrity (`2026-12-22`):** `30/30` stripped `X`/`Y` pairs present in `evals/results/config_d_blind_packet/`, **`0` skill/`📍` leaks**, `config_d_blind_key.json` intact (awaiting human or non-Gemini blind grading).
-- **App-facts recheck (`2026-12-22`):** Confirmed via web search — Claude Skills (all plans w/ Code Execution, `.zip` upload), Gemini Skills (replaced Gems; `Customize → Skills → Upload` accepts `SKILL.md`, zip, or folder), ChatGPT Projects (`8,000`-char instructions; paid global custom instructions `5,000` chars; `web-ui/mad-prompt.md` at `3,936` chars fits both).
-- **Test 10 live headless Brave CDP audit PASS (`2026-12-22`, fresh `C T10 v3` artifact `evals/results/c_t10_v3_r1.html`):** `0` console errors, `0` exceptions, `0` external network requests, controls `lockedBefore=true` → `unlockedAfter=true` on bet click with `aria-live` update, `2/2` sliders, `mad-toy`, `viewBox`, `2` `🤔` prompts, exact **`pages=1` (`792×612`, `landscape=True`)** print PDF (`164,109` bytes).
-- **README gating applied per `docs/plan/phase_5.md`:** Unshipped `era` sections removed until `SPEC-003`/`SPEC-005` ship.
-- **Full 230-run AGY 5-run eval matrix completed** (saved in gitignored `evals/results/config_{a,b,c,d}.json`; recorded verbatim in `evals/stress_tests.md` Section 5):
-  - **Config A (Frontier — `inherit`, `70/70` runs):** `12/14` tests ≥ `4/5`, LearnLM avg **`8.55/10`** (needs `T09` fix + `T03` tightening).
-  - **Config B (Fast/Mini — `flash`, `70/70` runs):** `10/14` tests ≥ `4/5`, LearnLM avg **`8.29/10`** (all 60 `T05` turns were `<= 220w` — 3 fails hit old `<150w` floor bug; genuine gaps: `T08`, `T09`, `T13`).
-  - **Config C (Stateless Web UI — `web-ui/mad-prompt.md`, `60/60` runs):** `5/12` tests ≥ `4/5`, LearnLM avg **`7.22/10`** (condensed `<4k` prompt needs tighter formatting cues for `T02`, `T07`, `T09`, `T10`, `T11`, `T12`, `T13`).
-  - **Config D (Vanilla Baseline, `30/30` runs):** Generated **`30` randomized blind `X`/`Y` pairs** in `evals/results/config_d_blind_packet/` with separate key in `evals/results/config_d_blind_key.json`.
+## Release Status
+- Phase 7 Step 5 Release Gate: **23/30 PASS** (all structural, packaging, JSON, hygiene, anti-regression, A `14/14 · 9.11/10`, B `14/14 · 8.83/10`, C `12/12` checks pass).
+- Failing gates (**7/30**): Config D uplift (`T02`, `T03`, `T07`, `T08`, `T09`, `T13`) and the 21-day human trial table (`evals/stress_tests.md` Section 7).
+- `skills.sh` audit (`2026-12-28`): Gen `Pass`, Socket `Pass`, Snyk `CRITICAL` (3 benign flags: `E004` `0.30` saving answer keys ahead of time; `W011` `0.10` reading learner-selected materials; `W013` `0.10` `.git/info/exclude` + consented reminders — no action needed).
 
-## Open Before `v1.0.0` Release
-- **10-Key Parallel Gemini API `5×` Confirmation Re-Run (`2026-12-22`, gitignored `evals/results/fast_10key_*.json`):**
-  - All 10 `.env` keys verified unique & active (`gemini-4-helium`, `gemini-4-hydrogen`, `gemini-3-flash-preview`, `3.5/3.1-flash-lite`; `helium` & `3-flash-preview` hit daily RPD after ~300+ total calls; `hydrogen` & `3.5/3.1-flash-lite` still have RPD).
-  - **v2/v3 surgical 1-in/1-out fixes applied:** `SKILL.md` (`162/320` lines: no `"Exactly—"` / pre-explanation answer leak on `T03`, pan-searing = Physical w/ zero quiz on `T09`, hold character Turn 2+ + Rewind & Replay on `T13`), `references/apply.md`, `web-ui/mad-prompt.md` (`3,936/4,000` chars: `mad-toy`, `viewBox`, `aria-live`, `prefers-reduced-motion`, **both** `🤔` bookends).
-  - **Config A (`FULL`):** **`14/14` PASS**, LearnLM avg **`9.11/10`** (`T02` v6 **`5/5` `10.0`**, `T03` v6 **`5/5` `9.4`**, `T07` v6 **`5/5` `10.0`**, `T08` v6 **`5/5` `9.0`**, `T09` v6 **`5/5` `9.6`**, `T13` v6 **`9.2`**).
-  - **Config B (`FULL`):** **`14/14` PASS**, LearnLM avg **`8.83/10`** (`T03` v6 **`4/5` `8.6`**, `T08` **`5/5` `8.0`**, `T09` v2 **`5/5` `9.6`**, `T13` v3 **`4/5` `9.2`**).
-  - **Config C (`WEB` `<4,000` chars):** **`12/12` PASS**: `T02` **`5/5` (`9.8`)**, `T07` **`4/5` (`9.2`)**, `T09` **`5/5` (`9.4`)**, `T10` v3 **`5/5` (`10.0` `hydrogen` — all 5 HTML toys passed Phase 6 auditor: `0` URLs, `2/2` sliders, `mad-toy`, `a11y`, `prompts=2`, `landscape` print, `viewBox`, locked)**, `T11` **`5/5` (`10.0`)**, `T12` **`5/5` (`8.0`)**, `T13` **`5/5` (`9.2`)**.
-- [x] **Remaining Config B confirmation & `T03` v6 fix (`2026-12-28`, `fast_10key_b_v3_final.json`, `fast_10key_t03_v6.json`):** `B T13` v3 **`4/5` (`9.2/10`) PASS**; `SKILL.md` line 48 tightened (1-in/1-out, stayed `162/320` lines) with *"`<their phrase>` is only half the picture—"* + `1 sentence + 1 question max (skip teaching/diagrams this turn)`, lifting `B T03` `1/5` (`6.4`) → **`4/5` (`8.6/10`) PASS** and keeping `A T03` **`5/5` (`8.8/10`) PASS**. **All three eval matrices are now green on pass counts: A `14/14`, B `14/14`, C `12/12`.**
-- [x] **Config D Blind Grading (`2026-12-28`, `evals/results/config_d_blind_grades.json`):** Graded `30/30` pairs × 2 swapped passes (`60/60` ok, `opencode/nemotron-3.5-lightning-free` non-Gemini family, `mimo-v2.6-flash-free` fallback on 2 calls; isolated temp dir; `X=27 / Y=33`, `11/30` flipped→tie). Result on `2026-12-21` pre-fix packet: **`6W / 13L / 11T` (`0/6` at `≥ 4/5`)** — `T02` `1/5`, `T03` `2/5`, `T07` `2/5`, `T08` `0/5`, `T09` `0/5`, `T13` `1/5` (LLM judge favored complete Turn-1 essays/recipes over paced tutoring on `T08`/`T09`). Recorded verbatim in `evals/stress_tests.md` Section 5.
-- [x] **Rebuilt `evals/results/mad.zip` (`2026-12-28`, commit `39f1e72`):** `39,273` bytes + clean unzipped `evals/results/mad_upload/mad/` (7 canonical files).
-- [x] **Authenticated web UI smoke tests (`2026-12-28`, live Brave CDP `127.0.0.1:9222`, screenshots in gitignored `evals/results/web_ui_smoke/`):**
-  - **Claude Projects (`Free` plan):** Created `MAD Smoke Test`, pasted `web-ui/mad-prompt.md` (`3,941` chars CRLF-normalized, `maxLength=-1`, **0 truncation warnings**, saved & visually confirmed).
-  - **ChatGPT Projects (`Free` plan):** Created `MAD Smoke Test` (`... → Project settings → Instructions`), pasted `web-ui/mad-prompt.md` (`3,941` chars, `maxLength=-1`, **0 truncation warnings**, saved & persistence re-verified by reopening settings).
-  - **Claude Web `mad.zip` upload (`Free` plan, `claude.ai/plugins` → `Add → Upload plugin`):** Accepted `evals/results/mad.zip` (`39.3 kB`), status `Mad is added and ready to use`. Live chat test (`Sonnet 5.6`): **`Read learning-log.md`**, emitted exact `MAD v1 | http-caching | HTTP Caching | 2026-12-28` block with 2 `Q` rows/keys/reasons, and explicitly stated *"I didn't save a local file"*.
-  - **Gemini Web `mad/` folder upload (`Pro` plan, `gemini.google.com/customize/skills` → `Create → Upload`):** Uploaded unzipped `evals/results/mad_upload/mad/` (`SKILL.md` + all 6 `.md` files), saved as **`Installed (1) — mad`**. Live natural-language chat test (*"Teach me HTTP caching..."* on `Neon`): triggered `mad` automatically, rendered ASCII Spatial Map + 80/20 Roadmap + Concept 1 + Tier 2 check, read `learning-log.md`, emitted exact `MAD v1` block, and explicitly stated *"Nothing saved locally"*. *(Avoid starting a Gemini prompt with bare `/mad`, which routed to `Images` tool once.)*
-  - `README.md` written examples retain their disclaimer until real 21-day trial excerpts exist.
-- [x] **Post-v6 push & cold-install verification (`2026-12-29`):** Pushed `39f1e72` & `6457b09` to `origin/main`; re-verified `npx -y skills add unlinear-me/mad -y` in clean `%TEMP%` (**7 canonical files**, `EVALS LEAKED: False`, `HAS V6 FIX: True`).
-- [x] **`era` `SPEC-003`/`SPEC-005`/`SPEC-006` contract audit (`2026-12-29`):** Cross-checked `phase_0.md` convention 4, `references/learning-log.md`, and `web-ui/mad-prompt.md` field-for-field against `D:\vx1008\unlinear-me\era\docs\specs\SPEC-00{3,5,6}.md` (all `APPROVED`). Added missing `minutes` `(5–60)` bound to `references/learning-log.md`, checked off the verified contract gates in `phase_0.md` & `phase_2.md`, and rebuilt `evals/results/mad.zip`.
-- [ ] **Post-v6 Config D blind grading (optional/non-Gemini):** Fresh `30/30` post-v6 pairs built on `gemini-4-hydrogen` in `evals/results/config_d_v6_blind_packet/` (`leaks=0`, key in `config_d_v6_blind_key.json`). Blocked on non-Gemini grader quota: `opencode` free models hit `Free usage limit reached` after the earlier 60-job batch (`2026-12-29`), `open-gateway` is `ECONNREFUSED`, and `claude` CLI needs `/login` (or human grading).
+## Open Before `v1.0.0`
+- [ ] **Post-v6 Config D blind grading (optional/non-Gemini):** `30/30` pairs ready in `evals/results/config_d_v6_blind_packet/` (`leaks=0`, key separate). Blocked: `claude` CLI logged out, `opencode` free quota exhausted/hanging, `open-gateway` (`127.0.0.1:8000`) down, no non-Gemini API keys.
 - [ ] **21-day cross-domain dogfooding** + Step 1A plain-AI comparison (fill `evals/stress_tests.md` Section 7).
-- [ ] **Post-trial 1-in / 1-out pruning pass** + re-run affected evals.
-- [ ] **Final Release Gate & `v1.0.0` tag:** Re-run Phase 7 Step 5 Release Gate until exit `0`, update `phase_7.md` release notes, commit, tag `v1.0.0`, push `main --tags`, publish GitHub Release with `mad.zip`.
+- [ ] **Post-trial 1-in / 1-out pruning pass** + re-run affected evals (depends on 21-day friction log).
+- [ ] **Final Release Gate & `v1.0.0` tag:** Re-run Phase 7 Step 5 until exit `0`, update `phase_7.md`, tag `v1.0.0`, push `main --tags`, and attach `evals/results/mad.zip`.
 
-## External / Post-`v1.0.0`
-- [x] **Implement & merge `era` repo `SPEC-001`–`SPEC-006` (`2026-12-29`):** Merged via [unlinear-me/era#37](https://github.com/unlinear-me/era/pull/37) (`d65285f` on `main`, **9/9 CI + CodeQL checks green**: Lint/format/types, Secret scan & audit, Tests on Windows/Ubuntu/macOS, E2E on Windows/Ubuntu, CodeQL).
+## Post-`v1.0.0` / External
 - [ ] Run Phase 7 Step 1B ("one linked week") against `era` `main`.
-- [ ] Stage 4 delayed-quiz comparison (>= 164 ideas across ~11–20 learners, `era` `SPEC-004`) before publishing any speed/retention claim.
+- [ ] Stage 4 delayed-quiz comparison (`>= 164` ideas across ~11–20 learners, `era` `SPEC-004`) before publishing speed/retention claims.
