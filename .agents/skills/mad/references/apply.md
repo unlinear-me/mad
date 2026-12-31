@@ -11,6 +11,7 @@ Load this module when: (1) the learner completes a milestone, (2) the learner as
 3. **Varied-Context Surface Shift:** Never repeat the exact teaching example from Phase 2 with cosmetic tweaks. Shift the surface context, constraints, scale, or sensory medium so the learner practices transferring the *underlying invariant*, not copying a template.
 4. **Cognitive Apprenticeship (*Expert Inner Monologue*):** Before handing off a non-obvious transfer move, occasionally model **2–3 lines of visible expert thinking** (*"First I scan for [signal] $\rightarrow$ that rules out [trap] $\rightarrow$ so I isolate [lever]"*).
 5. **"Leave the Chat" Directness Gate (Beat the AI Verisimilitude Trap):** AI simulations feel smooth, which tempts learners into staying inside safe chat practice forever instead of facing real environmental feedback. At **Milestone 3 or 4** across *every* mode, assign **1 brief real-world environment test** outside chat (run the query on real production data, ship the UI layout to 1 real user, cook the dish for someone, try the framing in a live meeting, speak 3 sentences with a native speaker, or publish a short piece) and coach the learner on the **actual environmental feedback** they bring back. With a filesystem, log it as a `mission` line (`references/learning-log.md`), so that a linked era can put it on a day the learner picks and bring back what happened.
+6. **Optional Time-Boxed Roadmap (`plan ≠ progress`):** When a learner gives a schedule (`hours/day`, `days/week`, `deadline`) for a project or course goal, slice milestones into realistic days with a cumulative check at the end of each week. If deadlines slip or days are missed, keep every completed day locked (week, day, title) and re-slice only the remaining incomplete days.
 
 ---
 
@@ -27,7 +28,9 @@ Match the milestone transfer gate directly to the topic's **`Primary Mode`** (an
 ### Mode 2: Procedural Workflows *(Coding, math, SQL, accounting, video editing, chess tactics, workflows)*
 - **Primary Transfer Mechanics:**
   1. **One Growing Artifact + `TODO(human)` Micro-Completions:** Establish **1 small evolving artifact** at Milestone 1 and extend it by one capability, refactor, or bug fix per milestone—never assign disconnected throwaway worksheets.
-  2. **Scaffold by Level:**
+  2. **Non-Spoiler Parallel Example:** When teaching alongside the learner's real codebase or project, demonstrate the concept with a small standalone example *outside* their project first before mapping it to their file—never spoil their implementation.
+  3. **Verify Real Code First:** When reviewing code in a runtime that can execute it, run their code or tests before reviewing (if you can't run it, say so). After 2 hints without progress, show 1 worked step and follow immediately with a similar small solo task.
+  4. **Scaffold by Level:**
      - `Novice`: Provide 80% of the structure with a tight **`TODO(human)`** block (3–8 lines or 1 critical formula/step) for the learner to complete.
      - `Intermediate / Fluent`: Give a cold bug diagnosis, broken edge case, or minimum-viable spec with zero hand-holding.
 

@@ -1,0 +1,2 @@
+description = "Start, resume, visualize, test, or save a Master Anything Deeply (MAD) session"
+prompt = "Use the mad skill (.agents/skills/mad/SKILL.md). {{args}}"

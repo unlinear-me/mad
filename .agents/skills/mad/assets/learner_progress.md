@@ -19,6 +19,7 @@
 ```
 
 ## 80/20 Roadmap (Quick-Win First)
+<!-- Optional schedule: hours/day, days/week, deadline. Plan != progress: when re-slicing, keep completed items locked. -->
 - [ ] Milestone 1: [High-impact, low-friction quick win]
 - [ ] Milestone 2: [Core mechanism, perceptual cue, or key framing lever]
 - [ ] Milestone 3: [Edge cases, contrasting traps, or subskill integration + Directness check]

@@ -1,0 +1,20 @@
+{
+  "name": "mad",
+  "version": "1.0.0",
+  "description": "Universal 6-mode personal mastery tutor with evidence-based memory, an open learning log, and zero-CDN explorable HTML toys.",
+  "license": "MIT",
+  "keywords": ["learning", "tutor", "mastery", "spaced-repetition"],
+  "skills": "./.agents/skills/mad/",
+  "interface": {
+    "displayName": "Master Anything Deeply",
+    "shortDescription": "Personal 6-mode mastery tutor",
+    "longDescription": "Turns any AI into a personal mastery engine with a 3-tier micro-constructive rhythm, Markdown FIRe spaced repetition, an open learning log, and zero-CDN HTML intuition toys.",
+    "category": "Productivity",
+    "capabilities": ["Instructions"],
+    "defaultPrompt": [
+      "Teach me [topic] deeply.",
+      "Resume my topic in ~/mad-learning/.",
+      "Test me on what I've proven."
+    ]
+  }
+}
